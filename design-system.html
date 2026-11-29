@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueprint — Design System v3 · Daniel Miño</title>
+<meta name="description" content="Blueprint: Daniel Miño's design system v3. Tokens with contrast checks, type scale, frame and crosshair primitives, bracket buttons, cursor annotations, marquees and motion specs.">
+<meta name="theme-color" content="#0a0c10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/ds.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav mono is-stuck">
+  <a class="nav__brand" href="index.html" aria-label="Back to portfolio"><span class="b">&lt;</span>DanielMiño<span class="b"> /&gt;</span></a>
+  <nav class="dsnav__links nav__links" aria-label="Sections" style="display:flex;position:static;background:none;border:0;padding:0">
+    <a class="brk" href="#tokens">Tokens</a><a class="brk" href="#type">Type</a><a class="brk" href="#frame">Frame</a><a class="brk" href="#components">Components</a><a class="brk" href="#motion">Motion</a><a class="brk" href="#a11y">A11y</a><a class="brk" href="index.html">Portfolio ↗</a>
+  </nav>
+</header>
+
+<main id="main" class="ds-wrap">
+<section class="sec" id="top">
+  <div class="frame ds-hero">
+    <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
+    <p class="idx mono"><b>v3.0.0</b><span>Design system</span></p>
+    <h1 class="display">Blueprint<i class="dot"></i></h1>
+    <p class="lead" style="max-width:40ch">Dark-first, drafted like a technical drawing. Near-black background, bone text, one teal accent, one inverted section. Satoshi 900 in caps for display, JetBrains Mono caps for every label.</p>
+    <div class="ds-hero__meta"><span class="tag tag--accent">1 accent</span><span class="tag">2 type families</span><span class="tag">AA checked</span><span class="tag">No build step</span><a class="btn btn--sm" href="tokens.json">tokens.json ↓</a></div>
+  </div>
+</section>
+
+<section class="sec" id="principles">
+  <div class="frame ds-sec">
+    <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
+    <div class="ds-sec__head"><div><p class="idx mono"><b>01</b><span>Principles</span></p><h2 class="h2" style="margin-top:18px">Rules of the drawing<i class="dot"></i></h2></div><p>Few rules, applied hard. If a screen needs a second accent or a rounded corner, the screen is wrong.</p></div>
+    <div class="ds-do">
+      <div><h4>Do</h4><ul>
+        <li>Use the accent for one thing per view: the trailing square, a highlight, the cursor tag.</li>
+        <li>Put every section inside a frame with crosshair corners and an index label.</li>
+        <li>Set display in Satoshi 900 caps, tracking -0.04em, leading 0.86 to 0.9.</li>
+        <li>Set every label, nav item, meta and button in mono caps, tracking 0.1em.</li>
+      </ul></div>
+      <div><h4>Don't</h4><ul>
+        <li>No gradients, shadows on UI chrome, rounded cards or second accent colors.</li>
+        <li>No fake screenshots: media frames are diagrams, terminals or typographic compositions.</li>
+        <li>No canvas text for real content: everything readable stays in HTML.</li>
+        <li>No pinning or scroll-jacking when reduced motion is on.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tokens">
+  <div class="frame ds-sec">
+    <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
+    <div class="ds-sec__head"><div><p class="idx mono"><b>02</b><span>Tokens · color</span></p><h2 class="h2" style="margin-top:18px">One accent<i class="dot"></i></h2></div><p>Source of truth is <code class="mono">tokens.json</code>. <code class="mono">tools/build-tokens.py</code> generates <code class="mono">css/tokens.css</code> and fails the build if a pair drops under its minimum ratio. Swatches below read the live CSS variables.</p></div>
+    <p class="label">Dark surface (default)</p>
+    <div class="ds-grid" id="sw-dark"></div>
+    <p class="label">Light surface — <code class="mono">data-surface="light"</code>, used once for "AI makes it fast"</p>
+    <div class="ds-grid ds-light" data-surface="light" id="sw-light"></div>
+    <p class="label">Contrast matrix (WCAG 2.2, computed from tokens)</p>
+    <div class="ds-scroll"><table class="ds-table" id="contrast"><thead><tr><th>Surface</th><th>Foreground</th><th>Background</th><th>Ratio</th><th>Min</th><th>Use</th><th></th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="sec" id="type">
+  <div class="frame ds-sec">
+    <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
+    <div class="ds-sec__head"><div><p class="idx mono"><b>03</b><span>Type scale</span></p><h2 class="h2" style="margin-top:18px">Loud and quiet<i class="dot"></i></h2></div><p>Display in Satoshi (Fontshare) weight 900, uppercase, huge, tight. Everything else is small Satoshi body or small mono caps. The contrast between the two is the style.</p></div>
+    <div class="ds-type">
+      <div class="ds-type__row"><span class="label">Display<br>--fs-display</span><div><p class="display" style="font-size:clamp(3rem,0.5rem + 11vw,10rem)">Daniel Miño<i class="dot"></i></p><p class="ds-spec" style="margin-top:14px">clamp(56px → 200px) · 900 · caps · -0.04em · leading 0.86</p></div></div>
+      <div class="ds-type__row"><span class="label">H1<br>--fs-h1</span><div><p class="h1">Selected work<i class="dot"></i></p><p class="ds-spec" style="margin-top:14px">clamp(48px → 140px) · 900 · caps · -0.04em · 0.86</p></div></div>
+      <div class="ds-type__row"><span class="label">H2<br>--fs-h2</span><div><p class="h2">What I do<i class="dot"></i></p><p class="ds-spec" style="margin-top:14px">clamp(40px → 96px)</p></div></div>
+      <div class="ds-type__row"><span class="label">H3<br>--fs-h3</span><div><p class="h3">A payments orchestrator in Go</p><p class="ds-spec" style="margin-top:14px">clamp(24px → 44px) · tracking -0.02em · 0.95</p></div></div>
+      <div class="ds-type__row"><span class="label">Lead<br>--fs-lead</span><div><p class="lead" style="max-width:36ch">I build POS, payments and e-invoicing systems end to end.</p></div></div>
+      <div class="ds-type__row"><span class="label">Body<br>--fs-body</span><div><p style="max-width:56ch" class="muted">Satoshi 400/500, 15px, leading 1.55. Muted text uses <code class="mono">--color-text-muted</code> and still passes AA on every surface.</p></div></div>
+      <div class="ds-type__row"><span class="label">Mono label<br>--fs-label</span><div><p class="mono">/ Retail tech &nbsp; FIG. 01 — POS sale &nbsp; 02 / 08 — Transaction</p><p class="ds-spec" style="margin-top:10px">JetBrains Mono 500 · 12px · caps · +0.1em. Used for nav, buttons, meta, captions, tags and the HUD.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="frame">
+  <div class="frame ds-sec">
+    <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
+    <div class="ds-sec__head"><div><p class="idx mono"><b>04</b><span>Grid · frame · crosshair</span></p><h2 class="h2" style="margin-top:18px">The frame<i class="dot"></i></h2></div><p>Every section is a <code class="mono">.frame</code>: 1px border, a faint 80px grid, and a "+" crosshair mark on each corner. Frames stack with one gutter between them and carry an index label.</p></div>
+    <div class="ds-demo">
+      <div class="frame" style="width:100%;margin:0;padding:34px;min-height:160px;display:grid;align-content:center;gap:10px">
+        <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
+        <p class="idx mono"><b>04</b><span>Frame demo</span></p>
+        <p class="h3">Content lives inside</p>
+      </div>
+    </div>
+    <div class="ds-code"><button class="btn btn--sm copy" type="button">Copy</button><pre><code>&lt;section class="sec" data-hud="WORK"&gt;
+  &lt;div class="frame"&gt;
+    &lt;i class="cross cross--tl"&gt;&lt;/i&gt;&lt;i class="cross cross--tr"&gt;&lt;/i&gt;&lt;i class="cross cross--bl"&gt;&lt;/i&gt;&lt;i class="cross cross--br"&gt;&lt;/i&gt;
+    &lt;p class="idx mono"&gt;&lt;b&gt;04&lt;/b&gt;&lt;span&gt;Selected work&lt;/span&gt;&lt;/p&gt;
+    ...
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+    <div class="ds-scroll"><table class="ds-table"><thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead><tbody>
+      <tr><td><code>--frame-gutter</code></td><td>clamp(10 → 18px)</td><td>Outer page margin and gap between frames</td></tr>
+      <tr><td><code>--frame-pad</code></td><td>clamp(18 → 52px)</td><td>Padding inside a frame</td></tr>
+      <tr><td><code>--frame-grid</code></td><td>80px</td><td>Faint grid cell (50% of <code>--color-line</code>)</td></tr>
+      <tr><td><code>--frame-cross</code></td><td>13px</td><td>Crosshair mark, centered on each corner</td></tr>
+      <tr><td><code>--nav-h / --hud-h</code></td><td>56 / 40px</td><td>Fixed top nav and bottom HUD bar</td></tr>
+    </tbody></table></div>
+    <p class="label">Fixed HUD bar (clock, coordinates, section counter, progress)</p>
+    <div class="ds-demo"><div class="hud mono ds-hud"><span>CNQ 14:32:07</span><span>31.39°S 58.02°W</span><span class="hud__sec">04 / 08 — WORK</span><span class="hud__bar"><i style="transform:scaleX(.45)"></i></span></div></div>
+  </div>
+</section>
+
+<section class="sec" id="components">
+  <div class="frame ds-sec">
+    <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
+    <div class="ds-sec__head"><div><p class="idx mono"><b>05</b><span>Components</span></p><h2 class="h2" style="margin-top:18px">Parts<i class="dot"></i></h2></div><p>Small set, all mono-and-hairline. Each one is a plain class on plain HTML.</p></div>
+
+    <p class="label">Bracket button · <code class="mono">.btn</code> — corner brackets slide in on hover and focus</p>
+    <div class="ds-demo">
+      <a class="btn btn--primary btn--down" href="#components">Download CV <span class="arr" aria-hidden="true">↓</span></a>
+      <a class="btn" href="#components">View case <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn--sm" href="#components">Small</a>
+    </div>
+    <div class="ds-code"><button class="btn btn--sm copy" type="button">Copy</button><pre><code>&lt;a class="btn btn--primary" href="..."&gt;Download CV &lt;span class="arr" aria-hidden="true"&gt;↓&lt;/span&gt;&lt;/a&gt;
+&lt;a class="btn" href="..."&gt;View case &lt;span class="arr" aria-hidden="true"&gt;→&lt;/span&gt;&lt;/a&gt;</code></pre></div>
+
+    <p class="label">Bracket-selected nav / tag · <code class="mono">.brk</code> + <code class="mono">.is-on</code></p>
+    <div class="ds-demo mono"><span class="brk is-on" style="margin-inline:10px">Story</span><span class="muted">Work</span><span class="muted">Services</span><span class="brk is-on" style="margin-inline:10px"><span class="muted">/</span> Tech lead</span></div>
+
+    <p class="label">Mono label, index, tags, pills, key/value</p>
+    <div class="ds-demo ds-demo--col">
+      <p class="idx mono"><b>01 / 04</b><span>Retail</span></p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag">Side project</span><span class="tag tag--accent">ERPNext POS</span><span class="tag tag--live">Live in production</span><span class="pill">Week 16</span><span class="pill pill--accent">New: Another one</span></p>
+      <dl class="kv" style="max-width:520px"><dt class="mono">Type</dt><dd><span class="tag">Side project</span></dd><dt class="mono">Stack</dt><dd class="mono">Go, gRPC, PostgreSQL</dd></dl>
+    </div>
+
+    <p class="label">Cursor annotation · selection box + label chip + named cursor + hand-drawn underline</p>
+    <div class="ds-demo" style="min-height:240px;justify-content:center">
+      <p class="h1" style="font-size:clamp(2.4rem,1rem + 5vw,5.5rem)">Transactions don't <span class="anno"><span class="anno__sel"><i></i><i></i><i></i><i></i></span><span class="anno__chip">idempotent</span><span class="accent">forgive</span><span class="cursor"><svg viewBox="0 0 18 18"><path d="M2 1l13 7.5-5.8 1.6L7 16z"/></svg><b>Daniel</b></span></span></p>
+    </div>
+    <div class="ds-demo" data-surface="light" style="min-height:200px;justify-content:center;color:var(--color-text)">
+      <p class="h1" style="font-size:clamp(2.4rem,1rem + 5vw,5.5rem)">I make it <span class="draw">reliable<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6.5C18 2.5 38 8 58 4.8 76 2.2 90 6 99 3.5" pathLength="1"/></svg></span><i class="dot"></i></p>
+    </div>
+    <div class="ds-code"><button class="btn btn--sm copy" type="button">Copy</button><pre><code>&lt;span class="anno"&gt;
+  &lt;span class="anno__sel"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;   &lt;!-- box + 4 handles --&gt;
+  &lt;span class="anno__chip"&gt;idempotent&lt;/span&gt;       &lt;!-- label chip --&gt;
+  forgive
+  &lt;span class="cursor"&gt;&lt;svg viewBox="0 0 18 18"&gt;...&lt;/svg&gt;&lt;b&gt;Daniel&lt;/b&gt;&lt;/span&gt;
+&lt;/span&gt;
+&lt;span class="draw"&gt;reliable&lt;svg viewBox="0 0 100 10"&gt;&lt;path pathLength="1" .../&gt;&lt;/svg&gt;&lt;/span&gt;</code></pre></div>
+    <p class="ds-spec">The cursor tag always carries the site owner's name. Motion: selection scales in 0.6 → 1, cursor flies in from (+90, +70) with <code>power2.out</code>, underline animates <code>stroke-dashoffset</code> 1 → 0.</p>
+
+    <p class="label">Highlighted word · <code class="mono">.hl</code></p>
+    <div class="ds-demo"><p style="max-width:50ch">I lead a <span class="hl">4-person product team</span> and use <span class="hl">AI-assisted development</span> every day.</p></div>
+
+    <p class="label">Figure with caption + selection handles · <code class="mono">.fig</code></p>
+    <div class="ds-demo"><figure class="fig" style="width:min(100%,420px)"><figcaption class="fig__cap mono"><span>FIG. 02 — NOTIFYHUB</span><span>Delivery flow</span></figcaption><div class="fig__box" style="height:150px;display:grid;place-items:center"><div class="handles"><i></i><i></i><i></i><i></i></div><span class="mono muted">media frame (diagram, terminal, typography)</span></div></figure></div>
+
+    <p class="label">Marquees · <code class="mono">.marquee</code> (solid stack strip) and <code class="mono">.band</code> (tilted outline)</p>
+    <div class="ds-demo" style="padding:20px 0">
+      <div class="marquee ds-m"><div class="marquee__track"><span class="marquee__item">Go</span><span class="marquee__item">TypeScript</span><span class="marquee__item">PostgreSQL</span><span class="marquee__item">Kubernetes</span></div><div class="marquee__track" aria-hidden="true"><span class="marquee__item">Go</span><span class="marquee__item">TypeScript</span><span class="marquee__item">PostgreSQL</span><span class="marquee__item">Kubernetes</span></div></div>
+    </div>
+    <div class="ds-demo" style="padding:40px 0">
+      <div class="band ds-m" style="width:100%"><div class="marquee marquee--rev"><div class="marquee__track"><span class="marquee__item">Open to work</span><span class="marquee__item">Open to work</span><span class="marquee__item">Open to work</span></div><div class="marquee__track" aria-hidden="true"><span class="marquee__item">Open to work</span><span class="marquee__item">Open to work</span><span class="marquee__item">Open to work</span></div></div></div>
+    </div>
+    <p class="ds-spec">Two identical tracks, each translated -100% on a linear loop (<code>--marq-dur</code> 30 to 46s). The second track is <code>aria-hidden</code>. With reduced motion the marquee becomes a wrapped static list.</p>
+
+    <p class="label">Halftone footer name</p>
+    <p class="ds-spec">The closing name is drawn on <code>&lt;canvas&gt;</code> as a dot grid sampled from the text (accent square for the dot, pointer proximity brightens dots). The real text stays in the DOM as <code>.halftone__fallback</code> and is the visible fallback until the canvas is ready.</p>
+
+    <p class="label">Portrait slot (future cutout)</p>
+    <div class="ds-demo ds-demo--col"><div class="ds-spec">
+      <p>The portrait is a background-removed cutout (<code>assets/portrait.webp</code>). In the hero it is rendered grayscale with a bottom and side fade so it dissolves into the canvas, and the name crosses it through <code>mix-blend-mode: difference</code>. In About it keeps its color inside a FIG frame. A pointer-driven parallax moves it a few pixels; with reduced motion it stays still.</p>
+      <p>The About figure (<code>.about__box</code>) takes a square-ish photo the same way: replace <code>.about__mono</code> with an <code>&lt;img&gt;</code> and add <code>has-photo</code>.</p>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" id="motion">
+  <div class="frame ds-sec">
+    <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
+    <div class="ds-sec__head"><div><p class="idx mono"><b>06</b><span>Motion</span></p><h2 class="h2" style="margin-top:18px">Reveal<i class="dot"></i></h2></div><p>Text arrives out of blur. Everything else is hairlines and steps. GSAP, ScrollTrigger and Lenis are loaded from jsDelivr through an import map with exact versions, only when motion is allowed.</p></div>
+    <div class="ds-demo ds-demo--col">
+      <p class="rv h2" id="rv-demo">Blur in, word by word</p>
+      <div><button class="btn btn--sm" id="rv-replay" type="button">Replay ↻</button></div>
+    </div>
+    <div class="ds-scroll"><table class="ds-table"><thead><tr><th>Pattern</th><th>Spec</th></tr></thead><tbody>
+      <tr><td>Word reveal</td><td><code>opacity 0→1</code>, <code>blur 12→0px</code>, <code>yPercent 35→0</code>, 1.1s <code>expo.out</code>, stagger 0.07s. Trigger at <code>top 88%</code>, once.</td></tr>
+      <tr><td>Block reveal <code>[data-reveal]</code></td><td><code>opacity</code>, <code>blur 10→0px</code>, <code>y 22→0</code>, 0.9s <code>expo.out</code>, stagger 0.08s, once.</td></tr>
+      <tr><td>Rise (rows, figures)</td><td><code>opacity</code> and <code>y 36→0</code>, 0.9s <code>expo.out</code>.</td></tr>
+      <tr><td>Manifesto pin</td><td>Desktop only. Stage pinned for 4.6 viewport heights, scrub 0.6. Each statement: in 0.28 (blur 16→0, scale 1.05→1), hold, out 0.2. Dark-to-light layer fade at t=2.88. Below 900px statements stack and reveal on scroll instead.</td></tr>
+      <tr><td>Story stage</td><td>CSS <code>position: sticky</code> (no scroll-jacking). Scroll position maps to a 0 to 5 pipeline value that drives the 3D receipt, the FIG. caption, status text and step rail. Canvas paused offscreen, DPR capped at 1.75 (1.25 on mobile).</td></tr>
+      <tr><td>Hero tags</td><td>Bracket selection cycles every 2.4s.</td></tr>
+      <tr><td>Smooth scroll</td><td>Lenis (<code>lerp 0.11</code>) on fine pointers only.</td></tr>
+      <tr><td>Durations</td><td><code>--dur-fast</code> 160ms · <code>--dur-base</code> 320ms · <code>--dur-slow</code> 900ms · <code>--dur-reveal</code> 1100ms</td></tr>
+      <tr><td>Easing</td><td><code>--ease-out</code> cubic-bezier(0.16, 1, 0.3, 1) · <code>--ease-inout</code> cubic-bezier(0.65, 0, 0.35, 1)</td></tr>
+      <tr><td>Intro</td><td><code>&lt;DanielMiño /&gt;</code> types in, flies into the nav brand. Once per session, skippable with click, Enter, Space or Escape.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="sec" id="a11y">
+  <div class="frame ds-sec">
+    <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
+    <div class="ds-sec__head"><div><p class="idx mono"><b>07</b><span>Accessibility</span></p><h2 class="h2" style="margin-top:18px">Rules<i class="dot"></i></h2></div><p>Decoration is allowed to be faint. Information never is.</p></div>
+    <div class="ds-do">
+      <div><h4>Contrast</h4><ul>
+        <li>Text and muted text meet AA on every surface they appear on (matrix above, enforced by the build script).</li>
+        <li>Frame lines, crosshairs, grid and outlined ghost words are decoration only: never carry meaning there.</li>
+        <li>Accent text on the light section uses the darker teal (#0A6B5E).</li>
+      </ul></div>
+      <div><h4>Motion and input</h4><ul>
+        <li><code class="mono">prefers-reduced-motion</code>: no intro, no pinning, no Lenis, no marquee loop, static 3D frame, all text visible.</li>
+        <li>Mobile (below 900px): no pinned manifesto, sticky stage shrinks to 34% of the viewport, no horizontal scroll at 360px.</li>
+        <li>Focus ring: 2px <code class="mono">--color-focus</code>, 3px offset, on every interactive element. Touch targets at least 44px high.</li>
+      </ul></div>
+      <div><h4>Semantics</h4><ul>
+        <li>Content is real HTML text. Canvas, SVG diagrams and the receipt slip are <code class="mono">aria-hidden</code> decoration with a text caption nearby.</li>
+        <li>The hero title keeps its readable name through <code class="mono">aria-label</code> while words animate.</li>
+        <li>Skip link first; nav landmarks labelled; one h1 per page.</li>
+      </ul></div>
+      <div><h4>Resilience</h4><ul>
+        <li>CDN or WebGL failure leaves a poster SVG and fully readable content.</li>
+        <li><code class="mono">html.reveal-all</code> is forced after 9s so nothing stays hidden.</li>
+        <li>Save-Data and slow connections skip the 3D scene.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="frame foot__frame">
+    <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
+    <div class="foot__row mono" style="border:0;padding:0"><span>Blueprint v3.0.0 · Daniel Miño</span><a class="u" href="index.html">Back to the portfolio</a><a href="#top" class="brk">Back to top ↑</a></div>
+  </div>
+</footer>
+<div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/ds.js"></script>
+</body>
+</html>
