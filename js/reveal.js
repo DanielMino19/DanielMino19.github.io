@@ -56,18 +56,31 @@ export function initReveal(wrap, { reduced = false, coarse = false } = {}) {
     ctx.globalCompositeOperation = 'source-over';
   }
 
+  // Idle "autopilot": while nobody controls it, the circle wanders slowly over the face.
+  // When the mouse enters the portrait it takes over (the lerp makes the handoff smooth);
+  // when it leaves, the circle drifts back to its path.
+  let mode = 'auto', visible = true;
+  const auto = !reduced;
+  function path(time) {
+    return [rect.x + rect.w * (0.43 + 0.13 * Math.sin(time * 0.31) + 0.04 * Math.sin(time * 0.83)),
+            rect.y + rect.h * (0.30 + 0.10 * Math.sin(time * 0.47 + 1.3) + 0.03 * Math.cos(time * 0.71))];
+  }
+
   function tick(now) {
-    const k = reduced ? 1 : 0.16, kr = reduced ? 1 : 0.09;
+    if (mode === 'auto' && auto) { [tx, ty] = path((now - t0) / 1000); tr = radius(); }
+    const k = reduced ? 1 : mode === 'auto' ? 0.06 : 0.16, kr = reduced ? 1 : 0.09;
     px += (tx - px) * k; py += (ty - py) * k; r += (tr - r) * kr;
     draw(now);
     const settled = Math.abs(tr - r) < 0.4 && Math.abs(tx - px) < 0.3 && Math.abs(ty - py) < 0.3;
-    raf = (tr === 0 && r < 0.5) || (reduced && settled) ? 0 : requestAnimationFrame(tick);
+    const idle = (tr === 0 && r < 0.5) || (reduced && settled) || !visible;
+    raf = idle ? 0 : requestAnimationFrame(tick);
     if (!raf) draw(now);
   }
-  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(tick); };
   const local = (e) => { const b = wrap.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top, b]; };
   const radius = () => Math.min(W, H) * (coarse ? 0.24 : 0.26);
   const inside = (x, y, b) => x > -20 && y > -20 && x < b.width + 20 && y < b.height + 20;
+  const release = () => { mode = 'auto'; if (!auto) tr = 0; kick(); };
 
   const hero = wrap.closest('.hero') || wrap.parentElement;
   if (!coarse) {
@@ -75,25 +88,33 @@ export function initReveal(wrap, { reduced = false, coarse = false } = {}) {
       if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
       const [x, y, b] = local(e);
       if (inside(x, y, b)) {
-        if (tr === 0) { px = x; py = y; }
-        tx = x; ty = y; tr = radius();
-      } else tr = 0;
-      kick();
+        if (r < 0.5) { px = x; py = y; }
+        mode = 'user'; tx = x; ty = y; tr = radius(); kick();
+      } else if (mode === 'user') release();
     }, { passive: true });
-    hero.addEventListener('pointerleave', () => { tr = 0; kick(); }, { passive: true });
+    hero.addEventListener('pointerleave', release, { passive: true });
   } else {
     const show = (e) => {
       const [x, y, b] = local(e);
       if (!inside(x, y, b)) return;
-      if (tr === 0) { px = x; py = y; }
-      tx = x; ty = y; tr = radius(); kick();
-      clearTimeout(hideT); hideT = setTimeout(() => { tr = 0; kick(); }, 1600);
+      if (r < 0.5) { px = x; py = y; }
+      mode = 'user'; tx = x; ty = y; tr = radius(); kick();
+      clearTimeout(hideT); hideT = setTimeout(release, 1600);
     };
     hero.addEventListener('pointerdown', (e) => { if (!e.target.closest('a,button')) show(e); }, { passive: true });
-    hero.addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t && tr > 0) show(t); }, { passive: true });
+    hero.addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t && mode === 'user') show(t); }, { passive: true });
   }
 
+  // only animate while the hero is on screen and the tab is visible
+  const setVis = (v) => { visible = v && document.visibilityState === 'visible'; kick(); };
+  let onScreen = true;
+  new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; setVis(onScreen); }).observe(hero);
+  document.addEventListener('visibilitychange', () => setVis(onScreen));
+
   const ro = new ResizeObserver(() => { size(); draw(performance.now()); });
-  const ready = () => { size(); ro.observe(wrap); };
+  const ready = () => {
+    size(); ro.observe(wrap);
+    if (auto) { [px, py] = path(0); tx = px; ty = py; kick(); }
+  };
   if (color.complete && color.naturalWidth) ready(); else color.addEventListener('load', ready, { once: true });
 }
