@@ -56,18 +56,48 @@ export function initReveal(wrap, { reduced = false, coarse = false } = {}) {
     ctx.globalCompositeOperation = 'source-over';
   }
 
-  // Idle "autopilot": while nobody controls it, the circle wanders slowly over the face.
-  // When the mouse enters the portrait it takes over (the lerp makes the handoff smooth);
-  // when it leaves, the circle drifts back to its path.
-  let mode = 'auto', visible = true;
+  // Idle "autopilot": while nobody controls it, the circle travels slowly along the silhouette
+  // (shoulder -> hair outline -> other shoulder and back), so it only tints the edges and leaves
+  // the face alone. The outline comes from the cutout's alpha channel. When the mouse enters the
+  // portrait it takes over and goes anywhere; when it leaves, the circle drifts back to the outline.
+  let mode = 'auto', visible = true, outline = null;
   const auto = !reduced;
+  function buildOutline() {
+    const iw = color.naturalWidth, ih = color.naturalHeight, sw = 160, sh = Math.round(160 * ih / iw);
+    const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+    const cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(color, 0, 0, sw, sh);
+    const a = cx.getImageData(0, 0, sw, sh).data, L = [], R = [];
+    for (let y = 0; y < sh * 0.8; y++) {
+      let l = -1, r = -1;
+      for (let x = 0; x < sw; x++) if (a[(y * sw + x) * 4 + 3] > 140) { if (l < 0) l = x; r = x; }
+      if (l < 0) continue;
+      L.push([l / sw, y / sh]); R.push([r / sw, y / sh]);
+    }
+    if (L.length < 10) return null;
+    // open path: bottom of left edge, up over the head, down the right edge; keep it inside the visible (unfaded) area
+    let pts = [...L.reverse(), ...R].map(([x, y]) => [Math.min(0.88, Math.max(0.16, x)), Math.min(0.64, y)]);
+    const sm = (arr, k) => arr.map((_, i) => { let sx = 0, sy = 0, n = 0; for (let j = Math.max(0, i - k); j <= Math.min(arr.length - 1, i + k); j++) { sx += arr[j][0]; sy += arr[j][1]; n++; } return [sx / n, sy / n]; });
+    pts = sm(sm(pts, 6), 6);
+    // resample by arc length so the speed is constant
+    const d = [0]; for (let i = 1; i < pts.length; i++) d.push(d[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const out = [], N = 240, total = d[d.length - 1];
+    for (let k = 0, i = 0; k < N; k++) {
+      const t = (k / (N - 1)) * total; while (i < d.length - 2 && d[i + 1] < t) i++;
+      const f = (t - d[i]) / ((d[i + 1] - d[i]) || 1);
+      out.push([pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]);
+    }
+    return out;
+  }
   function path(time) {
-    return [rect.x + rect.w * (0.43 + 0.13 * Math.sin(time * 0.31) + 0.04 * Math.sin(time * 0.83)),
-            rect.y + rect.h * (0.30 + 0.10 * Math.sin(time * 0.47 + 1.3) + 0.03 * Math.cos(time * 0.71))];
+    if (!outline) return [rect.x + rect.w * 0.5, rect.y + rect.h * 0.3];
+    const T = 16, ph = (time / T) % 2, u = 0.5 - 0.5 * Math.cos(Math.PI * (ph < 1 ? ph : 2 - ph)); // ping-pong, eased at the ends
+    const f = u * (outline.length - 1), i = Math.min(outline.length - 2, Math.floor(f)), q = f - i;
+    const [x0, y0] = outline[i], [x1, y1] = outline[i + 1];
+    return [rect.x + rect.w * (x0 + (x1 - x0) * q), rect.y + rect.h * (y0 + (y1 - y0) * q)];
   }
 
   function tick(now) {
-    if (mode === 'auto' && auto) { [tx, ty] = path((now - t0) / 1000); tr = radius(); }
+    if (mode === 'auto' && auto) { [tx, ty] = path((now - t0) / 1000); tr = radius() * 0.8; }
     const k = reduced ? 1 : mode === 'auto' ? 0.06 : 0.16, kr = reduced ? 1 : 0.09;
     px += (tx - px) * k; py += (ty - py) * k; r += (tr - r) * kr;
     draw(now);
@@ -114,7 +144,7 @@ export function initReveal(wrap, { reduced = false, coarse = false } = {}) {
   const ro = new ResizeObserver(() => { size(); draw(performance.now()); });
   const ready = () => {
     size(); ro.observe(wrap);
-    if (auto) { [px, py] = path(0); tx = px; ty = py; kick(); }
+    if (auto) { try { outline = buildOutline(); } catch {} [px, py] = path(0); tx = px; ty = py; kick(); }
   };
   if (color.complete && color.naturalWidth) ready(); else color.addEventListener('load', ready, { once: true });
 }
