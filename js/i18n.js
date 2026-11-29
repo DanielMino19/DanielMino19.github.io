@@ -59,7 +59,7 @@
  "s3f": "<li>Echo, colas Redis/Asynq, reintentos con backoff exponencial y recuperación automática.</li><li>Observabilidad con Prometheus y Grafana.</li>",
  "s4i": "<b>04 / 05</b><span>Deploy</span>",
  "s4h": "core-ops, la plataforma GitOps",
- "s4t": "Creé la organización de GitHub de la empresa y su flujo de ingeniería, y diseñé <strong>core-ops</strong>: GitHub Actions reutilizables, imágenes privadas en GHCR, un runner self-hosted, configuraciones de nginx generadas y TLS automático.",
+ "s4t": "Creé la organización de GitHub de la empresa y su flujo de trabajo de desarrollo, y diseñé <strong>core-ops</strong>: GitHub Actions reutilizables, imágenes privadas en GHCR, un runner self-hosted, configuraciones de nginx generadas y TLS automático.",
  "s4f": "<li>Reemplacé el polling manual de Docker Hub + watchtower por deploys inmediatos y con rollback.</li>",
  "s5i": "<b>05 / 05</b><span>El equipo detrás</span>",
  "s5h": "Liderar a quienes lo entregan",
@@ -112,7 +112,7 @@
  "band": "Disponible para trabajar",
  "aboutIdx": "<b>07</b><span>Sobre mí</span>",
  "aboutH": "Hola, soy Daniel<i class=\"dot\"></i>",
- "about1": "Soy ingeniero de software y tech lead, con <span class=\"hl\">unos cuatro años</span> construyendo sistemas transaccionales y de retail tech de punta a punta. En DSN Empresas lidero un <span class=\"hl\">equipo de producto de 4 personas</span> y diseñé la arquitectura de una plataforma POS multi-tenant con pagos en terminales de tarjeta y facturación electrónica integrada con la agencia de recaudación de Argentina, además de la plataforma de deploy de la empresa y sus servicios core.",
+ "about1": "Soy desarrollador de software y tech lead, con <span class=\"hl\">unos cuatro años</span> construyendo sistemas transaccionales y de retail tech de punta a punta. En DSN Empresas lidero un <span class=\"hl\">equipo de producto de 4 personas</span> y diseñé la arquitectura de una plataforma POS multi-tenant con pagos en terminales de tarjeta y facturación electrónica integrada con la agencia de recaudación de Argentina, además de la plataforma de deploy de la empresa y sus servicios core.",
  "about2": "Me manejo bien con Go, TypeScript (NestJS, Angular), PostgreSQL, colas en Redis, Keycloak/OIDC y CI/CD basado en Docker. También evalúo la factibilidad técnica de las licitaciones públicas en las que se presenta la empresa, y uso <span class=\"hl\">desarrollo asistido por IA</span> todos los días.",
  "aboutMeta": "<span>Concordia, Argentina</span><span>Remoto</span><span>Español (nativo)</span><span>Inglés (B2, EF SET 2023)</span>",
  "xpL": "Experiencia",
@@ -139,14 +139,14 @@
  "ctAv2": "Backend · Full stack · Remoto",
  "ctPdf": "Descargar PDF",
  "ctMail": "Escribir un email",
- "footSub": "Ingeniero de software y tech lead ✦ Retail tech y sistemas transaccionales",
+ "footSub": "Software Engineer &amp; Tech Lead ✦ Retail tech y sistemas transaccionales",
  "footBuilt": "Hecho con <a class=\"u\" href=\"design-system.html\">Blueprint, mi sistema de diseño</a>",
  "footTop": "Volver arriba ↑",
  "_menu": "Menú",
  "_close": "Cerrar",
  "_langLabel": "Idioma",
- "_title": "Daniel Miño — Ingeniero de software y Tech Lead",
- "_desc": "Daniel Miño es ingeniero de software y tech lead: construye sistemas de retail tech y transaccionales (POS, pagos con tarjeta, facturación electrónica) con Go, TypeScript, PostgreSQL y Kubernetes. Desde Argentina, remoto."
+ "_title": "Daniel Miño — Software Engineer & Tech Lead",
+ "_desc": "Daniel Miño es desarrollador de software y tech lead: construye sistemas de retail tech y transaccionales (POS, pagos con tarjeta, facturación electrónica) con Go, TypeScript, PostgreSQL y Kubernetes. Desde Argentina, remoto."
 };
   var EN = {"_menu": "Menu", "_close": "Close", "_langLabel": "Language"};
   var root = document.documentElement;
