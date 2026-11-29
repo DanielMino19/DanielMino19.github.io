@@ -56,6 +56,9 @@ export async function initHalftone(box, canvas, { reduced = false } = {}) {
   build(); draw(); box.classList.add('is-ready');
   if (!reduced) {
     canvas.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; hot = 1; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    const touch = (e) => { const p = e.touches ? e.touches[0] : e; if (!p) return; const r = canvas.getBoundingClientRect(); mx = p.clientX - r.left; my = p.clientY - r.top; hot = 1; if (!raf) raf = requestAnimationFrame(tick); };
+    canvas.addEventListener('touchstart', touch, { passive: true });
+    canvas.addEventListener('touchmove', touch, { passive: true });
   }
   let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => { if (Math.abs(inner() - W) > 2) { build(); draw(); } }, 120); }).observe(parent);
 }

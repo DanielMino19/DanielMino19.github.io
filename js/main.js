@@ -13,8 +13,10 @@ const introDone = runIntro();
 
 // ---------------- nav: stuck state, mobile menu ----------------
 const links = $('#nav-links'), menu = $('#menu');
-const closeMenu = () => { links.classList.remove('is-open'); menu.setAttribute('aria-expanded', 'false'); };
-menu.addEventListener('click', () => { const o = links.classList.toggle('is-open'); menu.setAttribute('aria-expanded', o); });
+const setMenu = (o) => { links.classList.toggle('is-open', o); menu.setAttribute('aria-expanded', o); root.classList.toggle('menu-open', o); menu.textContent = o ? 'Close' : 'Menu'; };
+const closeMenu = () => { if (links.classList.contains('is-open')) setMenu(false); };
+menu.addEventListener('click', () => setMenu(!links.classList.contains('is-open')));
+matchMedia('(min-width: 821px)').addEventListener('change', (e) => { if (e.matches) closeMenu(); });
 links.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
@@ -46,7 +48,7 @@ addEventListener('scroll', onScrollUI, { passive: true }); onScrollUI();
     let i = 0;
     setInterval(() => { tags[i].classList.remove('is-on'); i = (i + 1) % tags.length; tags[i].classList.add('is-on'); }, 2400);
   }
-  const slip = $('.hero__portrait img'), hero = $('.hero');
+  const slip = $('.hero__pwrap'), hero = $('.hero');
   if (!reduced && finePointer && slip) {
     hero.addEventListener('pointermove', (e) => {
       const r = hero.getBoundingClientRect();
@@ -54,6 +56,12 @@ addEventListener('scroll', onScrollUI, { passive: true }); onScrollUI();
       slip.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
     }, { passive: true });
   }
+}
+
+// ---------------- hero portrait: color reveal through a halftone circle ----------------
+{
+  const wrap = $('.hero__pwrap');
+  if (wrap) import('./reveal.js').then((m) => m.initReveal(wrap, { reduced, coarse: !finePointer })).catch(() => {});
 }
 
 // ---------------- Story: scroll position -> pipeline position (0..5) ----------------
@@ -152,6 +160,7 @@ async function motion() {
   try {
     const [{ gsap }, { ScrollTrigger }, { default: Lenis }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('lenis')]);
     gsap.registerPlugin(ScrollTrigger);
+    if (!finePointer) ScrollTrigger.config({ ignoreMobileResize: true });
     const splits = $$('[data-split]');
     splits.forEach(split);
     const done = (el) => { el.style.filter = 'none'; };
@@ -236,7 +245,9 @@ async function motion() {
       scenes.forEach((s) => {
         const t = $('.mtext', s);
         gsap.set(t, { opacity: 0, filter: 'blur(14px)', y: 28 });
-        ScrollTrigger.create({ trigger: s, start: 'top 62%', once: true, onEnter: () => {
+        const gh = $('.mghost', s);
+        if (gh) gsap.fromTo(gh, { yPercent: 10 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } });
+        ScrollTrigger.create({ trigger: s, start: 'top 78%', once: true, onEnter: () => {
           gsap.to(t, { opacity: 1, filter: 'blur(0px)', y: 0, duration: 1, ease: 'expo.out', onComplete: () => done(t) });
           const p = $('.draw path', s); if (p) gsap.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, delay: 0.5, ease: 'power2.inOut' });
           const c = $('.cursor', s); if (c && !c.closest('.hero')) gsap.from(c, { opacity: 0, x: 60, y: 40, duration: 0.8, delay: 0.7, ease: 'power2.out' });

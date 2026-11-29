@@ -56,7 +56,9 @@ html.intro-on body{overflow:hidden}
 .hero__foot .lead{max-width:30ch}
 .hero__cta{display:flex;gap:14px;flex-wrap:wrap}
 .hero__portrait{position:absolute;z-index:1;right:clamp(8px,8vw,190px);bottom:0;height:min(90%,820px);aspect-ratio:900/987;pointer-events:none}
-.hero__portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:grayscale(1) contrast(1.12) brightness(.9);--m:linear-gradient(to bottom,#000 72%,transparent 99%),linear-gradient(to right,transparent 0,#000 16%,#000 90%,transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect;transform:translate(calc(var(--px,0) * -14px),calc(var(--py,0) * -8px));transition:transform .6s var(--ease-out)}
+.hero__pwrap{position:absolute;inset:0;--m:linear-gradient(to bottom,#000 72%,transparent 99%),linear-gradient(to right,transparent 0,#000 16%,#000 90%,transparent 100%);-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect;transform:translate(calc(var(--px,0) * -14px),calc(var(--py,0) * -8px));transition:transform .6s var(--ease-out)}
+.hero__portrait img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:grayscale(1) contrast(1.12) brightness(.9)}
+.hero__reveal{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero__pcap{position:absolute;left:2%;top:9%;color:var(--color-text-muted);font-size:11px;letter-spacing:.06em;padding:4px 8px;border:1px solid var(--color-line-strong);background:rgb(10 12 16 / .55)}
 .hero__pcap .cursor{right:-58px;bottom:-34px}
 @media (max-width:760px){
@@ -291,3 +293,38 @@ html.pin .manifesto__stage[data-surface="light"]{background-color:transparent}
 .u{color:var(--color-text);background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
 .u:hover{color:var(--color-accent)}
 .foot__row a:hover{color:var(--color-text)}
+
+/* ==== mobile pass (only < 900px; desktop untouched) ==== */
+@media (max-width:899px){
+  html,body{overflow-x:clip}
+  /* bigger tap targets */
+  .nav__brand{padding:12px 0}
+  .contact__mail{display:inline-block;padding-block:.25em}
+  .foot__row a{display:inline-block;padding-block:12px}
+  .foot__row{align-items:center}
+  /* story: smaller sticky stage, tighter steps, readable inactive text */
+  .story__box{height:30svh;min-height:200px}
+  .step{min-height:52svh;opacity:.42}
+  /* manifesto: no big empty screens */
+  .mscene{min-height:58svh;padding-block:64px}
+  .mscene--light+.mscene--light{border-top:0;padding-top:0;min-height:44svh}
+}
+@media (max-width:820px){
+  /* full-screen menu */
+  html.menu-open{overflow:hidden}
+  .nav__links{display:flex;bottom:auto;height:calc(100vh - var(--nav-h));height:calc(100dvh - var(--nav-h));padding:clamp(18px,4svh,40px) var(--inset) calc(var(--hud-h) + 24px);justify-content:flex-start;border-bottom:0;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s var(--ease-out),transform .35s var(--ease-out),visibility 0s .35s;overflow-y:auto;overscroll-behavior:contain}
+  .nav__links.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease-out),transform .35s var(--ease-out)}
+  .nav__links a{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--color-line);font:var(--fw-black) clamp(2rem,9vw,3rem)/1 var(--font-display);letter-spacing:var(--ls-display);text-transform:uppercase;color:var(--color-text)}
+  .nav__links a::before,.nav__links a::after{display:none}
+  .nav__links a.is-on{color:var(--color-accent)}
+  .nav__menu{min-height:40px;min-width:64px;justify-content:center}
+}
+@media (max-width:760px){
+  /* hero: face above the name, no horizontal overflow */
+  .hero__portrait{left:0;right:0;top:calc(var(--nav-h) + 96px);bottom:auto;width:auto;height:min(46svh,400px);aspect-ratio:auto}
+  .hero__portrait img{object-position:78% 0}
+  .hero__pcap{top:0;left:2%}
+  .hero__pcap .cursor{right:-50px;bottom:-30px}
+  .hero__tags{gap:6px 4px;font-size:10px}
+  .hero__tags li{padding-inline:8px}
+}
