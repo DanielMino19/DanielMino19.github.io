@@ -49,109 +49,111 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro__tag" id="intro-tag"><span class="b ch" style="--i:0">&lt;</span><span class="ch" style="--i:1">D</span><span class="ch" style="--i:2">a</span><span class="ch" style="--i:3">n</span><span class="ch" style="--i:4">i</span><span class="ch" style="--i:5">e</span><span class="ch" style="--i:6">l</span><span class="ch" style="--i:7">M</span><span class="ch" style="--i:8">i</span><span class="ch" style="--i:9">ñ</span><span class="ch" style="--i:10">o</span><span class="b ch" style="--i:11"> /&gt;</span><span class="intro__bar"></span></div>
-  <button class="intro__skip mono" id="intro-skip" tabindex="-1" type="button">skip ↵</button>
+  <div class="intro__lang mono" data-lang-group role="group" aria-label="Language"><button class="brk" type="button" tabindex="-1" data-lang="es">ES</button><span aria-hidden="true">/</span><button class="brk" type="button" tabindex="-1" data-lang="en">EN</button></div>
+  <button class="intro__skip mono" id="intro-skip" tabindex="-1" type="button" data-i18n="introSkip">skip ↵</button>
 </div>
 
 <header class="nav mono" id="nav">
-  <a class="nav__brand" href="#top" id="brand" aria-label="Daniel Miño, home"><span class="b">&lt;</span>DanielMiño<span class="b"> /&gt;</span></a>
-  <nav class="nav__links" id="nav-links" aria-label="Primary">
-    <a class="brk" href="#story" data-sec="story">Story</a>
-    <a class="brk" href="#work" data-sec="work">Work</a>
-    <a class="brk" href="#services" data-sec="services">Services</a>
-    <a class="brk" href="#about" data-sec="about">About</a>
-    <a class="brk" href="#contact" data-sec="contact">Contact</a>
-    <a class="brk nav__ds" href="design-system.html">System ↗</a>
+  <a class="nav__brand" href="#top" id="brand" aria-label="Daniel Miño, home" data-i18n-attr="aria-label:brandLabel"><span class="b">&lt;</span>DanielMiño<span class="b"> /&gt;</span></a>
+  <nav class="nav__links" id="nav-links" aria-label="Primary" data-i18n-attr="aria-label:navLabel">
+    <a class="brk" href="#story" data-sec="story" data-i18n="navStory">Story</a>
+    <a class="brk" href="#work" data-sec="work" data-i18n="navWork">Work</a>
+    <a class="brk" href="#services" data-sec="services" data-i18n="navServices">Services</a>
+    <a class="brk" href="#about" data-sec="about" data-i18n="navAbout">About</a>
+    <a class="brk" href="#contact" data-sec="contact" data-i18n="navContact">Contact</a>
+    <a class="brk nav__ds" href="design-system.html" data-i18n="navSystem">System ↗</a>
   </nav>
-  <button class="nav__menu" id="menu" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+  <div class="nav__lang" data-lang-group role="group" aria-label="Language"><button class="brk" type="button" data-lang="es">ES</button><span aria-hidden="true">/</span><button class="brk" type="button" data-lang="en">EN</button></div>
+  <button class="nav__menu" id="menu" type="button" data-i18n="_menu" aria-expanded="false" aria-controls="nav-links">Menu</button>
 </header>
 
 <div class="hud mono" aria-hidden="true">
   <span class="hud__clock" id="clock">CNQ 00:00:00</span>
   <span class="hud__coord">31.39°S 58.02°W</span>
-  <span class="hud__sec" id="hud-sec">01 / 08 — IDENTITY</span>
+  <span class="hud__sec" id="hud-sec" data-i18n="hudInit">01 / 08 — IDENTITY</span>
   <span class="hud__bar"><i id="hud-bar"></i></span>
 </div>
 
 <main id="main">
 <!-- 01 / IDENTITY -->
-<section class="sec" id="top" data-hud="IDENTITY">
+<section class="sec" id="top" data-hud="IDENTITY" data-i18n-attr="data-hud:hud_top">
   <div class="frame hero has-portrait">
     <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
-    <ul class="hero__tags mono" id="hero-tags" aria-label="Focus areas">
+    <ul class="hero__tags mono" id="hero-tags" aria-label="Focus areas" data-i18n-attr="aria-label:tagsLabel">
       <li class="brk is-on"><span class="sl" aria-hidden="true">/</span> Retail tech</li>
-      <li class="brk"><span class="sl" aria-hidden="true">/</span> Transactional systems</li>
+      <li class="brk" data-i18n="tagTx"><span class="sl" aria-hidden="true">/</span> Transactional systems</li>
       <li class="brk"><span class="sl" aria-hidden="true">/</span> Tech lead</li>
     </ul>
 
     <div class="hero__portrait" aria-hidden="true">
       <div class="hero__pwrap"><img src="assets/portrait.webp" alt="" width="900" height="987" fetchpriority="high" decoding="async"></div>
-      <span class="hero__pcap mono">FIG. 00 — OPERATOR<span class="cursor"><svg viewBox="0 0 18 18"><path d="M2 1l13 7.5-5.8 1.6L7 16z"/></svg><b>Daniel</b></span></span>
+      <span class="hero__pcap mono" data-i18n="pcap">FIG. 00 — OPERATOR<span class="cursor"><svg viewBox="0 0 18 18"><path d="M2 1l13 7.5-5.8 1.6L7 16z"/></svg><b>Daniel</b></span></span>
     </div>
 
-    <h1 class="hero__title display" aria-label="I'm Daniel Miño">
-      <span class="hero__im" aria-hidden="true" data-split>I'm</span>
+    <h1 class="hero__title display" aria-label="I'm Daniel Miño" data-i18n-attr="aria-label:h1Label">
+      <span class="hero__im" aria-hidden="true" data-split data-i18n="heroIm">I'm</span>
       <span class="hero__name" aria-hidden="true" data-split>Daniel</span>
       <span class="hero__name" aria-hidden="true"><span data-split>Miño</span><i class="dot"></i></span>
     </h1>
 
     <div class="hero__foot">
-      <p class="lead" data-reveal>I build POS, payments and e-invoicing systems end to end.</p>
+      <p class="lead" data-reveal data-i18n="heroLead">I build POS, payments and e-invoicing systems end to end.</p>
       <div class="hero__cta" data-reveal>
-        <a class="btn btn--primary btn--down" href="Daniel-Mino-CV.pdf" download>Download CV <span class="arr" aria-hidden="true">↓</span></a>
-        <a class="btn" href="#story">See the work <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="btn btn--primary btn--down" href="Daniel-Mino-CV.pdf" download data-i18n="ctaCv">Download CV <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="btn" href="#story" data-i18n="ctaWork">See the work <span class="arr" aria-hidden="true">↓</span></a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- 02 / FOLLOW A TRANSACTION -->
-<section class="sec" id="story" data-hud="TRANSACTION" aria-label="Follow a transaction">
+<section class="sec" id="story" data-hud="TRANSACTION" aria-label="Follow a transaction" data-i18n-attr="data-hud:hud_story|aria-label:storyLabel">
   <div class="frame story">
     <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
     <header class="story__head">
-      <p class="idx mono"><b>02</b><span>Follow a transaction</span></p>
-      <h2 class="h1" data-split>Follow a transaction<i class="dot"></i></h2>
-      <p class="story__intro muted" data-reveal>One sale, from the register to production. Tech Lead at <strong>DSN Empresas</strong>, where I architected a multi-tenant POS platform with card-terminal payments and e-invoicing. Go, TypeScript, PostgreSQL, queues, Keycloak, Docker and CI/CD, from the database to the deploy.</p>
+      <p class="idx mono" data-i18n="storyIdx"><b>02</b><span>Follow a transaction</span></p>
+      <h2 class="h1" data-split data-i18n="storyH">Follow a transaction<i class="dot"></i></h2>
+      <p class="story__intro muted" data-reveal data-i18n="storyIntro">One sale, from the register to production. Tech Lead at <strong>DSN Empresas</strong>, where I architected a multi-tenant POS platform with card-terminal payments and e-invoicing. Go, TypeScript, PostgreSQL, queues, Keycloak, Docker and CI/CD, from the database to the deploy.</p>
     </header>
 
     <div class="story__grid">
       <div class="story__steps" id="steps">
-        <article class="step" data-step="1" data-fig="POS SALE" data-status="sale created">
-          <p class="idx mono"><b>01 / 05</b><span>POS sale</span></p>
+        <article class="step" data-step="1" data-fig="POS SALE" data-status="sale created" data-i18n-attr="data-fig:fig1|data-status:st1">
+          <p class="idx mono" data-i18n="s1i"><b>01 / 05</b><span>POS sale</span></p>
           <h3 class="h3">DSN Platform</h3>
-          <p class="step__txt">A multi-tenant <strong>POS payments and e-invoicing platform</strong>. Cashiers sell from ERPNext POS, with Keycloak-based tenant isolation. Live in production with a meat retailer.</p>
-          <ul class="step__facts"><li>I architected the platform end to end, from the sale to the tax authorization.</li><li>Core backend: NestJS, PostgreSQL, MongoDB, Redis, MinIO, Elasticsearch, Keycloak OIDC.</li></ul>
-          <p class="tags"><span class="tag tag--accent">ERPNext POS</span><span class="tag">Keycloak</span><span class="tag">Multi-tenant</span><span class="tag tag--live">Live in production</span></p>
+          <p class="step__txt" data-i18n="s1t">A multi-tenant <strong>POS payments and e-invoicing platform</strong>. Cashiers sell from ERPNext POS, with Keycloak-based tenant isolation. Live in production with a meat retailer.</p>
+          <ul class="step__facts" data-i18n="s1f"><li>I architected the platform end to end, from the sale to the tax authorization.</li><li>Core backend: NestJS, PostgreSQL, MongoDB, Redis, MinIO, Elasticsearch, Keycloak OIDC.</li></ul>
+          <p class="tags"><span class="tag tag--accent">ERPNext POS</span><span class="tag">Keycloak</span><span class="tag">Multi-tenant</span><span class="tag tag--live" data-i18n="s1live">Live in production</span></p>
         </article>
-        <article class="step" data-step="2" data-fig="CARD PAYMENT" data-status="payment approved">
-          <p class="idx mono"><b>02 / 05</b><span>Card payment</span></p>
-          <h3 class="h3">A payments orchestrator in Go</h3>
-          <p class="step__txt">Card payments run on physical <strong>Mercado Pago Point terminals</strong> through a Go payments orchestrator.</p>
+        <article class="step" data-step="2" data-fig="CARD PAYMENT" data-status="payment approved" data-i18n-attr="data-fig:fig2|data-status:st2">
+          <p class="idx mono" data-i18n="s2i"><b>02 / 05</b><span>Card payment</span></p>
+          <h3 class="h3" data-i18n="s2h">A payments orchestrator in Go</h3>
+          <p class="step__txt" data-i18n="s2t">Card payments run on physical <strong>Mercado Pago Point terminals</strong> through a Go payments orchestrator.</p>
           <p class="tags"><span class="tag tag--accent">Go</span><span class="tag">Mercado Pago Point</span><span class="tag">ERPNext</span></p>
         </article>
-        <article class="step" data-step="3" data-fig="E-INVOICE" data-status="invoice authorized">
-          <p class="idx mono"><b>03 / 05</b><span>E-invoice authorization</span></p>
-          <h3 class="h3">E-invoicing middleware in Go</h3>
-          <p class="step__txt">A multi-tenant middleware in Go that receives ERPNext webhooks, requests electronic authorization codes (CAE) from <strong>ARCA</strong>, Argentina's tax agency, and notifies tenants via webhooks.</p>
-          <ul class="step__facts"><li>Echo, Redis/Asynq queues, exponential-backoff retries and automatic recovery.</li><li>Observability with Prometheus and Grafana.</li></ul>
+        <article class="step" data-step="3" data-fig="E-INVOICE" data-status="invoice authorized" data-i18n-attr="data-fig:fig3|data-status:st3">
+          <p class="idx mono" data-i18n="s3i"><b>03 / 05</b><span>E-invoice authorization</span></p>
+          <h3 class="h3" data-i18n="s3h">E-invoicing middleware in Go</h3>
+          <p class="step__txt" data-i18n="s3t">A multi-tenant middleware in Go that receives ERPNext webhooks, requests electronic authorization codes (CAE) from <strong>ARCA</strong>, Argentina's tax agency, and notifies tenants via webhooks.</p>
+          <ul class="step__facts" data-i18n="s3f"><li>Echo, Redis/Asynq queues, exponential-backoff retries and automatic recovery.</li><li>Observability with Prometheus and Grafana.</li></ul>
           <p class="tags"><span class="tag tag--accent">Go</span><span class="tag">Echo</span><span class="tag">Redis / Asynq</span><span class="tag">ARCA</span><span class="tag">Prometheus / Grafana</span></p>
         </article>
-        <article class="step" data-step="4" data-fig="DEPLOY" data-status="deployed to production">
-          <p class="idx mono"><b>04 / 05</b><span>Deploy</span></p>
-          <h3 class="h3">core-ops, the GitOps platform</h3>
-          <p class="step__txt">I created the company's GitHub organization and engineering workflow, and designed <strong>core-ops</strong>: reusable GitHub Actions, private GHCR images, a self-hosted runner, generated nginx configs and automatic TLS.</p>
-          <ul class="step__facts"><li>Replaced manual Docker Hub + watchtower polling with immediate, rollback-able deploys.</li></ul>
+        <article class="step" data-step="4" data-fig="DEPLOY" data-status="deployed to production" data-i18n-attr="data-fig:fig4|data-status:st4">
+          <p class="idx mono" data-i18n="s4i"><b>04 / 05</b><span>Deploy</span></p>
+          <h3 class="h3" data-i18n="s4h">core-ops, the GitOps platform</h3>
+          <p class="step__txt" data-i18n="s4t">I created the company's GitHub organization and engineering workflow, and designed <strong>core-ops</strong>: reusable GitHub Actions, private GHCR images, a self-hosted runner, generated nginx configs and automatic TLS.</p>
+          <ul class="step__facts" data-i18n="s4f"><li>Replaced manual Docker Hub + watchtower polling with immediate, rollback-able deploys.</li></ul>
           <p class="tags"><span class="tag tag--accent">GitHub Actions</span><span class="tag">GHCR</span><span class="tag">nginx</span><span class="tag">Docker</span><span class="tag">TLS</span></p>
         </article>
-        <article class="step" data-step="5" data-fig="THE TEAM" data-status="shipped by a team">
-          <p class="idx mono"><b>05 / 05</b><span>The team behind it</span></p>
-          <h3 class="h3">Leading the people who ship it</h3>
-          <p class="step__txt">I lead the 4-person software team (frontend, full stack, UX/UI): architecture, technical direction, code standards and delivery for all company software.</p>
-          <ul class="step__facts">
+        <article class="step" data-step="5" data-fig="THE TEAM" data-status="shipped by a team" data-i18n-attr="data-fig:fig5|data-status:st5">
+          <p class="idx mono" data-i18n="s5i"><b>05 / 05</b><span>The team behind it</span></p>
+          <h3 class="h3" data-i18n="s5h">Leading the people who ship it</h3>
+          <p class="step__txt" data-i18n="s5t">I lead the 4-person software team (frontend, full stack, UX/UI): architecture, technical direction, code standards and delivery for all company software.</p>
+          <ul class="step__facts" data-i18n="s5f">
             <li>Led 3 developers on an <strong>access-control system for an international border crossing</strong>, plus its ticketing system.</li>
             <li>Deployed digital-signage software at an airport.</li>
             <li>Lead architect of the <strong>admin dashboard</strong> (Angular 21, signals, PrimeNG, Keycloak) and main contributor to the <strong>core backend</strong> (NestJS, PostgreSQL, Redis, Keycloak).</li>
@@ -174,7 +176,7 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
             </svg>
           </div>
           <canvas id="scene" aria-hidden="true"></canvas>
-          <ol class="rail mono" id="rail" aria-hidden="true"><li class="is-active"><span>01 POS</span></li><li><span>02 Card</span></li><li><span>03 Invoice</span></li><li><span>04 Deploy</span></li><li><span>05 Team</span></li></ol>
+          <ol class="rail mono" id="rail" aria-hidden="true" data-i18n="rail"><li class="is-active"><span>01 POS</span></li><li><span>02 Card</span></li><li><span>03 Invoice</span></li><li><span>04 Deploy</span></li><li><span>05 Team</span></li></ol>
         </div>
       </figure>
     </div>
@@ -182,7 +184,7 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
 </section>
 
 <!-- 03 / MANIFESTO -->
-<section class="sec manifesto" id="manifesto" data-hud="MANIFESTO" aria-label="Manifesto">
+<section class="sec manifesto" id="manifesto" data-hud="MANIFESTO" aria-label="Manifesto" data-i18n-attr="data-hud:hud_manifesto|aria-label:manifLabel">
   <div class="frame manifesto__stage" id="mstage">
     <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
     <div class="mlight" aria-hidden="true"></div>
@@ -190,41 +192,41 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
     <div class="mscene" data-i="0">
       <p class="mscene__idx mono">01 / 05</p>
       <div class="mghost" aria-hidden="true"><span>Angular</span><span>NestJS</span><span>React</span><span>Kotlin</span></div>
-      <h2 class="mtext" data-mt>The stack changes every year.</h2>
-      <p class="mscene__pills"><span class="pill">Framework of the year</span><span class="pill pill--accent">New: another one</span></p>
+      <h2 class="mtext" data-mt data-i18n="m0">The stack changes every year.</h2>
+      <p class="mscene__pills" data-i18n="m0p"><span class="pill">Framework of the year</span><span class="pill pill--accent">New: another one</span></p>
     </div>
 
     <div class="mscene" data-i="1">
       <p class="mscene__idx mono">02 / 05</p>
-      <div class="mghost" aria-hidden="true"><span>Retries</span><span>Idempotency</span><span>Rollback</span></div>
-      <h2 class="mtext" data-mt>Transactions don't <span class="anno"><span class="anno__sel"><i></i><i></i><i></i><i></i></span><span class="anno__chip">idempotent</span><span class="accent">forgive</span><span class="cursor"><svg viewBox="0 0 18 18"><path d="M2 1l13 7.5-5.8 1.6L7 16z"/></svg><b>Daniel</b></span></span><i class="dot"></i></h2>
+      <div class="mghost" aria-hidden="true" data-i18n="m1g"><span>Retries</span><span>Idempotency</span><span>Rollback</span></div>
+      <h2 class="mtext" data-mt data-i18n="m1">Transactions don't <span class="anno"><span class="anno__sel"><i></i><i></i><i></i><i></i></span><span class="anno__chip">idempotent</span><span class="accent">forgive</span><span class="cursor"><svg viewBox="0 0 18 18"><path d="M2 1l13 7.5-5.8 1.6L7 16z"/></svg><b>Daniel</b></span></span><i class="dot"></i></h2>
     </div>
 
     <div class="mscene" data-i="2">
       <p class="mscene__idx mono">03 / 05</p>
-      <h2 class="mtext mtext--tri" data-mt><span>Every sale<i class="dot"></i></span> <span>Every invoice<i class="dot"></i></span> <span>Every deploy<i class="dot"></i></span></h2>
+      <h2 class="mtext mtext--tri" data-mt data-i18n="m2"><span>Every sale<i class="dot"></i></span> <span>Every invoice<i class="dot"></i></span> <span>Every deploy<i class="dot"></i></span></h2>
     </div>
 
     <div class="mscene mscene--light" data-surface="light" data-i="3">
       <p class="mscene__idx mono">04 / 05</p>
-      <h2 class="mtext mtext--mono" data-mt>AI makes it fast.</h2>
+      <h2 class="mtext mtext--mono" data-mt data-i18n="m3">AI makes it fast.</h2>
     </div>
 
     <div class="mscene mscene--light" data-surface="light" data-i="4">
       <p class="mscene__idx mono">05 / 05</p>
-      <h2 class="mtext mtext--big" data-mt><span class="mt-small">I make it</span><span class="draw"><span class="anno"><span>reliable</span><span class="cursor"><svg viewBox="0 0 18 18"><path d="M2 1l13 7.5-5.8 1.6L7 16z"/></svg><b>Daniel</b></span></span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6.5C18 2.5 38 8 58 4.8 76 2.2 90 6 99 3.5" pathLength="1"/></svg></span><i class="dot"></i></h2>
+      <h2 class="mtext mtext--big" data-mt><span class="mt-small" data-i18n="m4a">I make it</span><span class="draw"><span class="anno" data-i18n="m4b"><span>reliable</span><span class="cursor"><svg viewBox="0 0 18 18"><path d="M2 1l13 7.5-5.8 1.6L7 16z"/></svg><b>Daniel</b></span></span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M1 6.5C18 2.5 38 8 58 4.8 76 2.2 90 6 99 3.5" pathLength="1"/></svg></span><i class="dot"></i></h2>
     </div>
   </div>
 </section>
 
 <!-- 04 / WORK -->
-<section class="sec" id="work" data-hud="WORK">
+<section class="sec" id="work" data-hud="WORK" data-i18n-attr="data-hud:hud_work">
   <div class="frame workhead">
     <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
-    <p class="idx mono"><b>04</b><span>Selected work</span></p>
+    <p class="idx mono" data-i18n="workIdx"><b>04</b><span>Selected work</span></p>
     <div class="workhead__row">
-      <h2 class="h1" data-split>Selected work<i class="dot"></i></h2>
-      <p class="muted" data-reveal>Side projects with the same habits as the day job: idempotent APIs, retries, clear boundaries, nothing that needs babysitting.</p>
+      <h2 class="h1" data-split data-i18n="workH">Selected work<i class="dot"></i></h2>
+      <p class="muted" data-reveal data-i18n="workP">Side projects with the same habits as the day job: idempotent APIs, retries, clear boundaries, nothing that needs babysitting.</p>
     </div>
   </div>
 
@@ -233,12 +235,12 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
     <div class="proj__text">
       <p class="idx mono"><b>01 / 04</b><span>Retail</span></p>
       <h3 class="h2 proj__name" data-split>retail-pos</h3>
-      <dl class="kv"><dt class="mono">Type</dt><dd><span class="tag">Side project</span><span class="tag">In progress</span></dd><dt class="mono">Stack</dt><dd class="mono">Go, gRPC, PostgreSQL, React, Kubernetes</dd></dl>
-      <p class="muted" data-reveal>Mini retail platform: catalog, orders and ESC/POS receipts as Go microservices, with a transactional outbox, idempotent APIs and a React POS.</p>
-      <a class="btn" href="https://github.com/DanielMino19/retail-pos" data-reveal>View case <span class="arr" aria-hidden="true">→</span></a>
+      <dl class="kv"><dt class="mono" data-i18n="pType">Type</dt><dd><span class="tag" data-i18n="pSide">Side project</span><span class="tag" data-i18n="pProg">In progress</span></dd><dt class="mono">Stack</dt><dd class="mono">Go, gRPC, PostgreSQL, React, Kubernetes</dd></dl>
+      <p class="muted" data-reveal data-i18n="p1d">Mini retail platform: catalog, orders and ESC/POS receipts as Go microservices, with a transactional outbox, idempotent APIs and a React POS.</p>
+      <a class="btn" href="https://github.com/DanielMino19/retail-pos" data-reveal data-i18n="pView">View case <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <figure class="fig proj__fig">
-      <figcaption class="fig__cap mono"><span>FIG. 01 — RETAIL-POS</span><span>Services + receipt</span></figcaption>
+      <figcaption class="fig__cap mono"><span>FIG. 01 — RETAIL-POS</span><span data-i18n="f1">Services + receipt</span></figcaption>
       <div class="fig__box m-box" aria-hidden="true">
         <div class="handles"><i></i><i></i><i></i><i></i></div>
         <div class="m-pos">
@@ -260,14 +262,14 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
   <article class="frame proj proj--flip">
     <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
     <div class="proj__text">
-      <p class="idx mono"><b>02 / 04</b><span>Messaging</span></p>
+      <p class="idx mono"><b>02 / 04</b><span data-i18n="pMsg">Messaging</span></p>
       <h3 class="h2 proj__name" data-split>notifyhub</h3>
-      <dl class="kv"><dt class="mono">Type</dt><dd><span class="tag">Side project</span><span class="tag">Multi-tenant API</span></dd><dt class="mono">Stack</dt><dd class="mono">Go, Fiber, pgx, PostgreSQL, AES-256-GCM</dd></dl>
-      <p class="muted" data-reveal>Multi-tenant notification API for email, SMS and WhatsApp, with encrypted credentials, delivery tracking, retries and idempotency.</p>
-      <a class="btn" href="https://github.com/DanielMino19/notifyhub" data-reveal>View case <span class="arr" aria-hidden="true">→</span></a>
+      <dl class="kv"><dt class="mono" data-i18n="pType">Type</dt><dd><span class="tag" data-i18n="pSide">Side project</span><span class="tag" data-i18n="pMt">Multi-tenant API</span></dd><dt class="mono">Stack</dt><dd class="mono">Go, Fiber, pgx, PostgreSQL, AES-256-GCM</dd></dl>
+      <p class="muted" data-reveal data-i18n="p2d">Multi-tenant notification API for email, SMS and WhatsApp, with encrypted credentials, delivery tracking, retries and idempotency.</p>
+      <a class="btn" href="https://github.com/DanielMino19/notifyhub" data-reveal data-i18n="pView">View case <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <figure class="fig proj__fig">
-      <figcaption class="fig__cap mono"><span>FIG. 02 — NOTIFYHUB</span><span>Delivery flow</span></figcaption>
+      <figcaption class="fig__cap mono"><span>FIG. 02 — NOTIFYHUB</span><span data-i18n="f2">Delivery flow</span></figcaption>
       <div class="fig__box m-box" aria-hidden="true">
         <div class="handles"><i></i><i></i><i></i><i></i></div>
         <div class="m-nh">
@@ -294,12 +296,12 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
     <div class="proj__text">
       <p class="idx mono"><b>03 / 04</b><span>Android TV</span></p>
       <h3 class="h2 proj__name" data-split>tv-limpia</h3>
-      <dl class="kv"><dt class="mono">Type</dt><dd><span class="tag">Side project</span><span class="tag">Android TV app</span></dd><dt class="mono">Stack</dt><dd class="mono">Kotlin, Android TV, on-device ADB</dd></dl>
-      <p class="muted" data-reveal>Android TV app that safely disables ads, tracking and bloatware from the TV itself. Per-model plans with safety rules, restore points, reversible, offline, no root.</p>
-      <a class="btn" href="https://github.com/DanielMino19/tv-limpia" data-reveal>View case <span class="arr" aria-hidden="true">→</span></a>
+      <dl class="kv"><dt class="mono" data-i18n="pType">Type</dt><dd><span class="tag" data-i18n="pSide">Side project</span><span class="tag" data-i18n="pTv">Android TV app</span></dd><dt class="mono">Stack</dt><dd class="mono">Kotlin, Android TV, on-device ADB</dd></dl>
+      <p class="muted" data-reveal data-i18n="p3d">Android TV app that safely disables ads, tracking and bloatware from the TV itself. Per-model plans with safety rules, restore points, reversible, offline, no root.</p>
+      <a class="btn" href="https://github.com/DanielMino19/tv-limpia" data-reveal data-i18n="pView">View case <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <figure class="fig proj__fig">
-      <figcaption class="fig__cap mono"><span>FIG. 03 — TV-LIMPIA</span><span>Plan on the TV</span></figcaption>
+      <figcaption class="fig__cap mono"><span>FIG. 03 — TV-LIMPIA</span><span data-i18n="f3">Plan on the TV</span></figcaption>
       <div class="fig__box m-box" aria-hidden="true">
         <div class="handles"><i></i><i></i><i></i><i></i></div>
         <div class="m-tv">
@@ -322,14 +324,14 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
   <article class="frame proj proj--flip">
     <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
     <div class="proj__text">
-      <p class="idx mono"><b>04 / 04</b><span>Network</span></p>
+      <p class="idx mono"><b>04 / 04</b><span data-i18n="pNet">Network</span></p>
       <h3 class="h2 proj__name" data-split>nopasaran</h3>
-      <dl class="kv"><dt class="mono">Type</dt><dd><span class="tag">Side project</span><span class="tag">Plug-and-play</span></dd><dt class="mono">Stack</dt><dd class="mono">Python, Pi-hole, Docker, systemd</dd></dl>
-      <p class="muted" data-reveal>Plug-and-play DNS ad blocker for cheap hardware: Pi-hole plus a Python control panel, with per-device pause, auto-updates and a systemd service.</p>
-      <a class="btn" href="https://github.com/DanielMino19/nopasaran" data-reveal>View case <span class="arr" aria-hidden="true">→</span></a>
+      <dl class="kv"><dt class="mono" data-i18n="pType">Type</dt><dd><span class="tag" data-i18n="pSide">Side project</span><span class="tag">Plug-and-play</span></dd><dt class="mono">Stack</dt><dd class="mono">Python, Pi-hole, Docker, systemd</dd></dl>
+      <p class="muted" data-reveal data-i18n="p4d">Plug-and-play DNS ad blocker for cheap hardware: Pi-hole plus a Python control panel, with per-device pause, auto-updates and a systemd service.</p>
+      <a class="btn" href="https://github.com/DanielMino19/nopasaran" data-reveal data-i18n="pView">View case <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <figure class="fig proj__fig">
-      <figcaption class="fig__cap mono"><span>FIG. 04 — NOPASARAN</span><span>DNS query log</span></figcaption>
+      <figcaption class="fig__cap mono"><span>FIG. 04 — NOPASARAN</span><span data-i18n="f4">DNS query log</span></figcaption>
       <div class="fig__box m-box" aria-hidden="true">
         <div class="handles"><i></i><i></i><i></i><i></i></div>
         <div class="m-term mono">
@@ -350,54 +352,54 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
 </section>
 
 <!-- 05 / SERVICES -->
-<section class="sec" id="services" data-hud="SERVICES">
+<section class="sec" id="services" data-hud="SERVICES" data-i18n-attr="data-hud:hud_services">
   <div class="frame">
     <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
     <header class="svc__head">
-      <p class="idx mono"><b>05</b><span>Services</span></p>
+      <p class="idx mono" data-i18n="svcIdx"><b>05</b><span>Services</span></p>
       <div class="svc__headrow">
-        <h2 class="h1" data-split>What I do<i class="dot"></i></h2>
-        <p class="muted" data-reveal>Backend systems where money and tax paperwork move: built to be observable, retryable and boring in production.</p>
+        <h2 class="h1" data-split data-i18n="svcH">What I do<i class="dot"></i></h2>
+        <p class="muted" data-reveal data-i18n="svcP">Backend systems where money and tax paperwork move: built to be observable, retryable and boring in production.</p>
       </div>
     </header>
     <ol class="svc">
-      <li class="svc__row"><span class="svc__n mono">01</span><h3 class="svc__t">Backend &amp; APIs</h3><p class="svc__d">Go and NestJS services over REST and gRPC, with PostgreSQL, Redis queues, retries and idempotency.</p><p class="svc__tags mono">Go · NestJS · PostgreSQL · Redis</p><span class="svc__a" aria-hidden="true">↗</span></li>
-      <li class="svc__row"><span class="svc__n mono">02</span><h3 class="svc__t">POS &amp; payments</h3><p class="svc__d">Multi-tenant POS with card payments on Mercado Pago Point terminals, orchestrated in Go.</p><p class="svc__tags mono">ERPNext · Mercado Pago Point · Keycloak</p><span class="svc__a" aria-hidden="true">↗</span></li>
-      <li class="svc__row"><span class="svc__n mono">03</span><h3 class="svc__t">E-invoicing (ARCA)</h3><p class="svc__d">Middleware that requests CAE authorization from Argentina's tax agency, with queues, backoff and webhooks.</p><p class="svc__tags mono">Echo · Asynq · Prometheus · Grafana</p><span class="svc__a" aria-hidden="true">↗</span></li>
-      <li class="svc__row"><span class="svc__n mono">04</span><h3 class="svc__t">Platform &amp; DevOps</h3><p class="svc__d">GitOps deploys with reusable GitHub Actions, private images, automatic TLS and rollbacks.</p><p class="svc__tags mono">GitOps · Docker · Kubernetes · GitHub Actions</p><span class="svc__a" aria-hidden="true">↗</span></li>
-      <li class="svc__row"><span class="svc__n mono">05</span><h3 class="svc__t">Tech leadership</h3><p class="svc__d">Architecture, code standards and delivery for a 4-person team, plus feasibility reviews for public tenders.</p><p class="svc__tags mono">Architecture · Delivery · Tenders</p><span class="svc__a" aria-hidden="true">↗</span></li>
+      <li class="svc__row"><span class="svc__n mono">01</span><h3 class="svc__t" data-i18n="svcT1">Backend &amp; APIs</h3><p class="svc__d" data-i18n="svcD1">Go and NestJS services over REST and gRPC, with PostgreSQL, Redis queues, retries and idempotency.</p><p class="svc__tags mono">Go · NestJS · PostgreSQL · Redis</p><span class="svc__a" aria-hidden="true">↗</span></li>
+      <li class="svc__row"><span class="svc__n mono">02</span><h3 class="svc__t" data-i18n="svcT2">POS &amp; payments</h3><p class="svc__d" data-i18n="svcD2">Multi-tenant POS with card payments on Mercado Pago Point terminals, orchestrated in Go.</p><p class="svc__tags mono">ERPNext · Mercado Pago Point · Keycloak</p><span class="svc__a" aria-hidden="true">↗</span></li>
+      <li class="svc__row"><span class="svc__n mono">03</span><h3 class="svc__t" data-i18n="svcT3">E-invoicing (ARCA)</h3><p class="svc__d" data-i18n="svcD3">Middleware that requests CAE authorization from Argentina's tax agency, with queues, backoff and webhooks.</p><p class="svc__tags mono">Echo · Asynq · Prometheus · Grafana</p><span class="svc__a" aria-hidden="true">↗</span></li>
+      <li class="svc__row"><span class="svc__n mono">04</span><h3 class="svc__t" data-i18n="svcT4">Platform &amp; DevOps</h3><p class="svc__d" data-i18n="svcD4">GitOps deploys with reusable GitHub Actions, private images, automatic TLS and rollbacks.</p><p class="svc__tags mono">GitOps · Docker · Kubernetes · GitHub Actions</p><span class="svc__a" aria-hidden="true">↗</span></li>
+      <li class="svc__row"><span class="svc__n mono">05</span><h3 class="svc__t" data-i18n="svcT5">Tech leadership</h3><p class="svc__d" data-i18n="svcD5">Architecture, code standards and delivery for a 4-person team, plus feasibility reviews for public tenders.</p><p class="svc__tags mono" data-i18n="svcTag5">Architecture · Delivery · Tenders</p><span class="svc__a" aria-hidden="true">↗</span></li>
     </ol>
   </div>
 </section>
 
 <!-- 06 / STACK -->
-<section class="sec stack" id="stack" data-hud="STACK" aria-label="Stack">
+<section class="sec stack" id="stack" data-hud="STACK" aria-label="Stack" data-i18n-attr="data-hud:hud_stack">
   <div class="frame stack__frame">
     <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
-    <p class="idx mono stack__idx"><b>06</b><span>Stack · daily drivers</span></p>
+    <p class="idx mono stack__idx" data-i18n="stackIdx"><b>06</b><span>Stack · daily drivers</span></p>
     <div class="marquee stack__m" role="presentation">
       <div class="marquee__track" style="--marq-dur:46s"><span class="marquee__item">Go</span><span class="marquee__item">TypeScript</span><span class="marquee__item">NestJS</span><span class="marquee__item">PostgreSQL</span><span class="marquee__item">Redis</span><span class="marquee__item">Kubernetes</span><span class="marquee__item">Docker</span><span class="marquee__item">Keycloak</span><span class="marquee__item">Angular</span><span class="marquee__item">gRPC</span></div>
       <div class="marquee__track" aria-hidden="true" style="--marq-dur:46s"><span class="marquee__item">Go</span><span class="marquee__item">TypeScript</span><span class="marquee__item">NestJS</span><span class="marquee__item">PostgreSQL</span><span class="marquee__item">Redis</span><span class="marquee__item">Kubernetes</span><span class="marquee__item">Docker</span><span class="marquee__item">Keycloak</span><span class="marquee__item">Angular</span><span class="marquee__item">gRPC</span></div>
     </div>
   </div>
-  <div class="band" aria-label="Open to work">
+  <div class="band" aria-label="Open to work" data-i18n-attr="aria-label:bandLabel">
     <div class="marquee marquee--rev band__m">
-      <div class="marquee__track" style="--marq-dur:30s"><span class="marquee__item">Open to work</span><span class="marquee__item">Open to work</span><span class="marquee__item">Open to work</span><span class="marquee__item">Open to work</span></div>
-      <div class="marquee__track" aria-hidden="true" style="--marq-dur:30s"><span class="marquee__item">Open to work</span><span class="marquee__item">Open to work</span><span class="marquee__item">Open to work</span><span class="marquee__item">Open to work</span></div>
+      <div class="marquee__track" style="--marq-dur:30s"><span class="marquee__item" data-i18n="band">Open to work</span><span class="marquee__item" data-i18n="band">Open to work</span><span class="marquee__item" data-i18n="band">Open to work</span><span class="marquee__item" data-i18n="band">Open to work</span></div>
+      <div class="marquee__track" aria-hidden="true" style="--marq-dur:30s"><span class="marquee__item" data-i18n="band">Open to work</span><span class="marquee__item" data-i18n="band">Open to work</span><span class="marquee__item" data-i18n="band">Open to work</span><span class="marquee__item" data-i18n="band">Open to work</span></div>
     </div>
   </div>
 </section>
 
 <!-- 07 / ABOUT -->
-<section class="sec" id="about" data-hud="ABOUT">
+<section class="sec" id="about" data-hud="ABOUT" data-i18n-attr="data-hud:hud_about">
   <div class="frame about">
     <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
     <div class="about__text">
-      <p class="idx mono"><b>07</b><span>About</span></p>
-      <h2 class="h2" data-split>Hi, I'm Daniel<i class="dot"></i></h2>
-      <p class="about__p" data-reveal>I'm a software engineer and tech lead with <span class="hl">about four years</span> building transactional and retail-tech systems end to end. At DSN Empresas I lead a <span class="hl">4-person product team</span> and architected a multi-tenant POS platform with card-terminal payments and e-invoicing integrated with Argentina's tax authority, plus the company's deployment platform and core services.</p>
-      <p class="about__p muted" data-reveal>Strong in Go, TypeScript (NestJS, Angular), PostgreSQL, Redis queues, Keycloak/OIDC and Docker-based CI/CD. I also assess technical feasibility for the public tenders the company bids on, and I use <span class="hl">AI-assisted development</span> every day.</p>
-      <p class="about__meta mono"><span>Concordia, Argentina</span><span>Remote</span><span>Spanish (native)</span><span>English (B2, EF SET 2023)</span></p>
+      <p class="idx mono" data-i18n="aboutIdx"><b>07</b><span>About</span></p>
+      <h2 class="h2" data-split data-i18n="aboutH">Hi, I'm Daniel<i class="dot"></i></h2>
+      <p class="about__p" data-reveal data-i18n="about1">I'm a software engineer and tech lead with <span class="hl">about four years</span> building transactional and retail-tech systems end to end. At DSN Empresas I lead a <span class="hl">4-person product team</span> and architected a multi-tenant POS platform with card-terminal payments and e-invoicing integrated with Argentina's tax authority, plus the company's deployment platform and core services.</p>
+      <p class="about__p muted" data-reveal data-i18n="about2">Strong in Go, TypeScript (NestJS, Angular), PostgreSQL, Redis queues, Keycloak/OIDC and Docker-based CI/CD. I also assess technical feasibility for the public tenders the company bids on, and I use <span class="hl">AI-assisted development</span> every day.</p>
+      <p class="about__meta mono" data-i18n="aboutMeta"><span>Concordia, Argentina</span><span>Remote</span><span>Spanish (native)</span><span>English (B2, EF SET 2023)</span></p>
     </div>
     <figure class="fig about__fig">
       <figcaption class="fig__cap mono"><span>FIG. 07 — DANIEL MIÑO</span><span>Concordia, AR</span></figcaption>
@@ -412,15 +414,15 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
   <div class="frame xp">
     <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
     <div class="xp__col xp__col--main">
-      <p class="label">Experience</p>
+      <p class="label" data-i18n="xpL">Experience</p>
       <ol class="tl">
         <li class="tl__row">
-          <p class="tl__when mono">Jan 2023 — Present</p>
+          <p class="tl__when mono" data-i18n="xp1w">Jan 2023 — Present</p>
           <div>
             <h3 class="tl__t">DSN Empresas Argentina</h3>
-            <p class="tl__role mono">Software Engineer &amp; Tech Lead · Retail tech &amp; transactional systems</p>
-            <p class="muted">Concordia, Argentina (hybrid). Tech Lead since Jan 2025, Full Stack Developer before.</p>
-            <ul class="tl__list muted">
+            <p class="tl__role mono" data-i18n="xp1r">Software Engineer &amp; Tech Lead · Retail tech &amp; transactional systems</p>
+            <p class="muted" data-i18n="xp1m">Concordia, Argentina (hybrid). Tech Lead since Jan 2025, Full Stack Developer before.</p>
+            <ul class="tl__list muted" data-i18n="xp1l">
               <li>Lead the 4-person software team (frontend, full stack, UX/UI): architecture, technical direction, code standards and delivery for all company software.</li>
               <li>Architected the multi-tenant POS payments and e-invoicing platform and the GitOps deployment platform; built the Go e-invoicing middleware.</li>
               <li>Main contributor to the core backend (NestJS) and lead architect of the Angular admin dashboard.</li>
@@ -430,28 +432,28 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
           </div>
         </li>
         <li class="tl__row">
-          <p class="tl__when mono">May — Aug 2023</p>
+          <p class="tl__when mono" data-i18n="xp2w">May — Aug 2023</p>
           <div>
             <h3 class="tl__t">No Country</h3>
-            <p class="tl__role mono">Frontend Developer · job simulations (2 cohorts) · Remote</p>
-            <p class="muted">Angular apps in cross-functional Scrum teams: a tutor-marketplace platform (MercadoPago payments) and a coworking booking app (Supabase, Stripe).</p>
+            <p class="tl__role mono" data-i18n="xp2r">Frontend Developer · job simulations (2 cohorts) · Remote</p>
+            <p class="muted" data-i18n="xp2m">Angular apps in cross-functional Scrum teams: a tutor-marketplace platform (MercadoPago payments) and a coworking booking app (Supabase, Stripe).</p>
           </div>
         </li>
       </ol>
     </div>
     <div class="xp__col">
-      <p class="label">Skills</p>
+      <p class="label" data-i18n="skL">Skills</p>
       <dl class="skills">
-        <dt class="mono">Languages</dt><dd>Go, TypeScript/JavaScript, Python, Kotlin, SQL</dd>
-        <dt class="mono">Backend</dt><dd>gRPC/Protobuf, REST, NestJS, Express, Fiber, microservices, event-driven patterns</dd>
-        <dt class="mono">Data</dt><dd>PostgreSQL, MySQL, Redis, RabbitMQ</dd>
+        <dt class="mono" data-i18n="skLang">Languages</dt><dd>Go, TypeScript/JavaScript, Python, Kotlin, SQL</dd>
+        <dt class="mono">Backend</dt><dd data-i18n="skBe">gRPC/Protobuf, REST, NestJS, Express, Fiber, microservices, event-driven patterns</dd>
+        <dt class="mono" data-i18n="skData">Data</dt><dd>PostgreSQL, MySQL, Redis, RabbitMQ</dd>
         <dt class="mono">Frontend</dt><dd>Angular, React, Next.js, Tailwind, Playwright</dd>
         <dt class="mono">Cloud / DevOps</dt><dd>Docker, Kubernetes, Helm, Ansible, GitHub Actions, GCP Cloud Run, AWS S3</dd>
-        <dt class="mono">Security</dt><dd>Keycloak, OAuth2/OIDC, AES-256-GCM</dd>
-        <dt class="mono">AI tooling</dt><dd>LLM agents, MCP servers, RAG (embeddings, hybrid search, reranking)</dd>
+        <dt class="mono" data-i18n="skSec">Security</dt><dd>Keycloak, OAuth2/OIDC, AES-256-GCM</dd>
+        <dt class="mono" data-i18n="skAi">AI tooling</dt><dd data-i18n="skAiD">LLM agents, MCP servers, RAG (embeddings, hybrid search, reranking)</dd>
       </dl>
-      <p class="label" style="margin-top:var(--space-6)">Education</p>
-      <ul class="edu muted">
+      <p class="label" style="margin-top:var(--space-6)" data-i18n="eduL">Education</p>
+      <ul class="edu muted" data-i18n="edu">
         <li>Full Stack Java Developer certificate (Spring Boot + Angular) · Argentina Programa, 2023</li>
         <li>Software Development Technician program · Universidad Gastón Dachary (coursework, not completed)</li>
         <li>Self-directed: OSSU Computer Science curriculum (in progress)</li>
@@ -461,21 +463,21 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
 </section>
 
 <!-- 08 / CONTACT -->
-<section class="sec" id="contact" data-hud="CONTACT">
+<section class="sec" id="contact" data-hud="CONTACT" data-i18n-attr="data-hud:hud_contact">
   <div class="frame contact">
     <i class="cross cross--tl"></i><i class="cross cross--tr"></i><i class="cross cross--bl"></i><i class="cross cross--br"></i>
-    <p class="idx mono"><b>08</b><span>Contact</span></p>
+    <p class="idx mono" data-i18n="ctIdx"><b>08</b><span>Contact</span></p>
     <div class="contact__row">
-      <h2 class="display" data-split>Let's build<i class="dot"></i></h2>
-      <p class="muted contact__p" data-reveal>Open to remote backend and full stack roles. Tell me what you're building and where it hurts.</p>
+      <h2 class="display" data-split data-i18n="ctH">Let's build<i class="dot"></i></h2>
+      <p class="muted contact__p" data-reveal data-i18n="ctP">Open to remote backend and full stack roles. Tell me what you're building and where it hurts.</p>
     </div>
-    <p class="contact__status mono"><span class="tag tag--live">Available for</span><span class="tag">Backend · Full stack · Remote</span></p>
+    <p class="contact__status mono"><span class="tag tag--live" data-i18n="ctAv">Available for</span><span class="tag" data-i18n="ctAv2">Backend · Full stack · Remote</span></p>
     <a class="contact__mail" href="mailto:danielmino926@gmail.com">danielmino926@gmail.com</a>
     <ul class="social mono">
       <li><a href="https://github.com/DanielMino19"><span class="muted">GH</span><span>@DanielMino19</span><span class="arr" aria-hidden="true">↗</span></a></li>
       <li><a href="https://www.linkedin.com/in/daniel-mi%C3%B1o/"><span class="muted">IN</span><span>Daniel Miño</span><span class="arr" aria-hidden="true">↗</span></a></li>
-      <li><a href="Daniel-Mino-CV.pdf" download><span class="muted">CV</span><span>Download PDF</span><span class="arr" aria-hidden="true">↓</span></a></li>
-      <li><a href="mailto:danielmino926@gmail.com"><span class="muted">@</span><span>Write an email</span><span class="arr" aria-hidden="true">↗</span></a></li>
+      <li><a href="Daniel-Mino-CV.pdf" download><span class="muted">CV</span><span data-i18n="ctPdf">Download PDF</span><span class="arr" aria-hidden="true">↓</span></a></li>
+      <li><a href="mailto:danielmino926@gmail.com"><span class="muted">@</span><span data-i18n="ctMail">Write an email</span><span class="arr" aria-hidden="true">↗</span></a></li>
     </ul>
   </div>
 </section>
@@ -488,15 +490,16 @@ setTimeout(function(){r.classList.add('reveal-all');r.classList.remove('intro-on
       <p class="halftone__fallback display">Daniel Miño<i class="dot"></i></p>
       <canvas id="halftone-canvas" aria-hidden="true"></canvas>
     </div>
-    <p class="foot__sub mono">Software engineer &amp; tech lead ✦ Retail tech &amp; transactional systems</p>
+    <p class="foot__sub mono" data-i18n="footSub">Software engineer &amp; tech lead ✦ Retail tech &amp; transactional systems</p>
     <div class="foot__row mono">
       <span>© 2026 Daniel Miño · Concordia, Argentina</span>
-      <span>Built with <a class="u" href="design-system.html">Blueprint, my design system</a></span>
-      <a href="#top" class="brk" data-top>Back to top ↑</a>
+      <span data-i18n="footBuilt">Built with <a class="u" href="design-system.html">Blueprint, my design system</a></span>
+      <a href="#top" class="brk" data-top data-i18n="footTop">Back to top ↑</a>
     </div>
   </div>
 </footer>
 
+<script src="js/i18n.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

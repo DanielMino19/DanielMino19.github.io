@@ -9,11 +9,14 @@ const finePointer = matchMedia('(pointer:fine)').matches;
 const conn = navigator.connection || {};
 const saveData = conn.saveData || /2g/.test(conn.effectiveType || '');
 const nav = $('#nav');
+const tr = (k) => window.i18n?.t(k) ?? { _menu: 'Menu', _close: 'Close' }[k];
 const introDone = runIntro();
+// language switches after the intro reload the page (split text can't be re-translated in place)
+introDone.then(() => { if (window.i18n) window.i18n.locked = true; });
 
 // ---------------- nav: stuck state, mobile menu ----------------
 const links = $('#nav-links'), menu = $('#menu');
-const setMenu = (o) => { links.classList.toggle('is-open', o); menu.setAttribute('aria-expanded', o); root.classList.toggle('menu-open', o); menu.textContent = o ? 'Close' : 'Menu'; };
+const setMenu = (o) => { links.classList.toggle('is-open', o); menu.setAttribute('aria-expanded', o); root.classList.toggle('menu-open', o); menu.textContent = tr(o ? '_close' : '_menu'); };
 const closeMenu = () => { if (links.classList.contains('is-open')) setMenu(false); };
 menu.addEventListener('click', () => setMenu(!links.classList.contains('is-open')));
 matchMedia('(min-width: 821px)').addEventListener('change', (e) => { if (e.matches) closeMenu(); });
@@ -27,9 +30,11 @@ const tickClock = () => { clockEl.textContent = 'CNQ ' + fmt.format(new Date());
 tickClock(); setInterval(tickClock, 1000);
 const hudSecs = $$('[data-hud]');
 const navLinks = new Map($$('.nav__links a[data-sec]').map((a) => [a.dataset.sec, a]));
+let hudIdx = 0;
+const renderHud = () => { const s = hudSecs[hudIdx]; secEl.textContent = `${String(hudIdx + 1).padStart(2, '0')} / ${String(hudSecs.length).padStart(2, '0')} — ${s.dataset.hud}`; };
 const hudIO = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return;
-  const i = hudSecs.indexOf(e.target);
+  const i = hudIdx = hudSecs.indexOf(e.target);
   secEl.textContent = `${String(i + 1).padStart(2, '0')} / ${String(hudSecs.length).padStart(2, '0')} — ${e.target.dataset.hud}`;
   navLinks.forEach((a, id) => a.classList.toggle('is-on', id === e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
@@ -103,6 +108,7 @@ addEventListener('resize', () => { measure(); schedule(); });
 document.fonts?.ready.then(() => { measure(); schedule(); });
 new ResizeObserver(() => { measure(); schedule(); }).observe($('#steps'));
 measure(); onScroll();
+addEventListener('langchange', () => { activeIdx = -1; onScroll(); renderHud(); menu.textContent = tr(links.classList.contains('is-open') ? '_close' : '_menu'); });
 
 // 3D scene (lazy, only when the story is near the viewport)
 function loadScene() {
@@ -123,7 +129,7 @@ function loadScene() {
   };
   new IntersectionObserver((es, io) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); (window.requestIdleCallback || ((f) => setTimeout(f, 50)))(go, { timeout: 800 }); } }, { rootMargin: '900px 0px' }).observe(box);
 }
-loadScene();
+introDone.then(loadScene); // after the intro, so compiling the 3D scene never stutters it
 
 // ---------------- footer halftone (lazy) ----------------
 {
@@ -161,6 +167,8 @@ async function motion() {
     const [{ gsap }, { ScrollTrigger }, { default: Lenis }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger'), import('lenis')]);
     gsap.registerPlugin(ScrollTrigger);
     if (!finePointer) ScrollTrigger.config({ ignoreMobileResize: true });
+    await introDone; // the language can still change during the intro; split only after it
+    if (window.i18n) window.i18n.locked = true;
     const splits = $$('[data-split]');
     splits.forEach(split);
     const done = (el) => { el.style.filter = 'none'; };
@@ -262,4 +270,11 @@ async function motion() {
     root.classList.remove('pin');
   }
 }
-motion();
+// after a language switch the page reloads: go back to where the reader was once the layout is final
+function restoreScroll() {
+  let y = null; try { y = sessionStorage.getItem('restoreY'); sessionStorage.removeItem('restoreY'); } catch {}
+  if (y == null) return;
+  const go = () => requestAnimationFrame(() => { scrollTo(0, +y); history.scrollRestoration = 'auto'; });
+  if (document.readyState === 'complete') go(); else addEventListener('load', () => setTimeout(go, 60), { once: true });
+}
+motion().then(restoreScroll);

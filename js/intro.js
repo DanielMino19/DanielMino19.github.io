@@ -35,8 +35,15 @@ export function runIntro() {
       intro.querySelector('.intro__skip').style.display = 'none';
       move.onfinish = () => { brand.style.opacity = ''; finish(); };
     };
+    const pick = (e) => {
+      const b = e.target.closest('[data-lang]'); if (!b) return;
+      e.stopPropagation();
+      window.i18n?.set(b.dataset.lang, { inPlace: true });
+      clearTimeout(t); t = setTimeout(() => fly(false), 650);
+    };
+    intro.querySelector('.intro__lang')?.addEventListener('click', pick);
     const skip = (e) => { if (e.type === 'keydown' && !['Enter', 'Escape', ' '].includes(e.key)) return; clearTimeout(t); fly(true); };
     addEventListener('keydown', skip); intro.addEventListener('click', skip);
-    const t = setTimeout(() => fly(false), 1500);
+    let t = setTimeout(() => fly(false), 1500);
   });
 }
