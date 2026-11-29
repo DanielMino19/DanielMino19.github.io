@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Miño — Software Engineer & Tech Lead</title>
+<meta name="description" content="Daniel Miño — Software Engineer & Tech Lead building retail-tech and transactional systems with Go, TypeScript, PostgreSQL and Kubernetes.">
+<meta property="og:title" content="Daniel Miño — Software Engineer & Tech Lead">
+<meta property="og:description" content="Retail tech & transactional systems · Go · TypeScript · PostgreSQL · Kubernetes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf8;--surface:#ffffff;--text:#1b1d22;--muted:#5d6370;--line:#e7e4df;
+  --accent:#0f766e;--accent-soft:#e3f2f0;--chip:#f2f0ec;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1115;--surface:#161920;--text:#e8e9ec;--muted:#9aa1ad;--line:#262a33;
+    --accent:#2dd4bf;--accent-soft:#11302d;--chip:#1d212a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115;--surface:#161920;--text:#e8e9ec;--muted:#9aa1ad;--line:#262a33;
+  --accent:#2dd4bf;--accent-soft:#11302d;--chip:#1d212a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.navbox{display:flex;align-items:center}
+.brand{font-weight:700;color:var(--text);letter-spacing:-.01em}
+nav a{color:var(--muted);margin-left:18px;font-size:14px}
+nav a:hover{color:var(--text);text-decoration:none}
+.toggle{margin-left:18px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 8px;cursor:pointer;font:inherit;font-size:13px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.hero{padding:80px 0 64px}
+.eyebrow{font:500 13px/1 "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.08;letter-spacing:-.03em;margin:14px 0 16px}
+h2{font-size:13px;font-family:"JetBrains Mono",monospace;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 24px}
+h3{font-size:18px;margin:0;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:680px;margin:0}
+.lead strong{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);color:var(--text);background:var(--surface);font-weight:500;font-size:15px}
+.btn:hover{text-decoration:none;border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#062b27}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#062b27}}
+.meta{margin-top:18px;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:22px;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:13px}
+.job{display:grid;grid-template-columns:180px 1fr;gap:24px}
+.job .when{color:var(--muted);font-size:14px}
+.role{margin:4px 0 14px;color:var(--muted)}
+ul.points{margin:0;padding-left:18px}
+ul.points li{margin:8px 0}
+ul.points b{font-weight:600}
+.sub{margin-top:28px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
+.card p{color:var(--muted);margin:8px 0 14px;flex:1}
+.card .arrow{color:var(--accent);font-size:14px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:12px/1 "JetBrains Mono",monospace;background:var(--chip);color:var(--muted);padding:6px 8px;border-radius:6px}
+.skills{display:grid;grid-template-columns:160px 1fr;gap:14px 24px}
+.skills dt{color:var(--muted);font-size:14px;padding-top:3px}
+.skills dd{margin:0}
+.edu li{margin:6px 0}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14px}
+@media (max-width:720px){
+  nav a:not(.keep){display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .job,.skills{grid-template-columns:1fr;gap:6px}
+  .cards{grid-template-columns:1fr}
+  .hero{padding:56px 0 48px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">Daniel Miño</a>
+  <div class="navbox">
+    <nav><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a class="keep" href="#contact">Contact</a></nav>
+    <button class="toggle" id="theme" aria-label="Toggle color theme">◐</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <div class="eyebrow">Software Engineer · Tech Lead</div>
+  <h1>I build retail-tech and transactional systems, end to end.</h1>
+  <p class="lead">Tech Lead at <strong>DSN Empresas</strong>, where I architected a multi-tenant <strong>POS platform</strong> with card-terminal payments and e-invoicing. Go, TypeScript, PostgreSQL, queues, Keycloak, Docker and CI/CD, from the database to the deploy.</p>
+  <div class="cta">
+    <a class="btn primary" href="Daniel-Mino-CV.pdf" download>Download CV</a>
+    <a class="btn" href="https://github.com/DanielMino19">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/daniel-mi%C3%B1o/">LinkedIn</a>
+    <a class="btn" href="mailto:danielmino926@gmail.com">Email</a>
+  </div>
+  <div class="meta">Concordia, Argentina · Open to remote backend / full stack roles · Spanish (native), English (B2)</div>
+  <div class="stats">
+    <div class="stat"><b>~4 yrs</b><span>building production software</span></div>
+    <div class="stat"><b>Tech Lead</b><span>4-person product team</span></div>
+    <div class="stat"><b>POS</b><span>payments & e-invoicing in production</span></div>
+    <div class="stat"><b>Go · TS</b><span>main languages</span></div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="when">Jan 2023 — Present<br>Concordia, AR · Hybrid</div>
+    <div>
+      <h3>DSN Empresas Argentina</h3>
+      <div class="role">Software Engineer &amp; Tech Lead · Retail Tech &amp; Transactional Systems<br><small>Tech Lead since 2025 · Full Stack Developer before</small></div>
+      <ul class="points">
+        <li>Architected <b>DSN Platform</b>, a multi-tenant POS payments and e-invoicing platform: cashiers sell from ERPNext POS, card payments run on physical <b>Mercado Pago Point terminals</b> through a Go payments orchestrator, and invoices get their tax authorization from ARCA. Live in production.</li>
+        <li>Lead the 4-person software team (frontend, full stack, UX/UI): architecture, technical direction, code standards and delivery.</li>
+        <li>Built a multi-tenant <b>e-invoicing middleware in Go</b> (Echo, Redis/Asynq queues, exponential-backoff retries, automatic recovery, Prometheus/Grafana).</li>
+        <li>Designed <b>core-ops</b>, the company's GitOps deployment platform: reusable GitHub Actions, private GHCR images, self-hosted runner, generated nginx configs and automatic TLS, with immediate, rollback-able deploys.</li>
+        <li>Main contributor to the core backend (NestJS, PostgreSQL, MongoDB, Redis, MinIO, Elasticsearch, Keycloak OIDC) and lead architect of the admin dashboard (Angular 21, PrimeNG).</li>
+        <li>Led 3 developers on an <b>access-control system for an international border crossing</b>, plus its ticketing system. Deployed digital signage at an airport.</li>
+        <li>Assess technical feasibility and architecture for the <b>public tenders</b> the company bids on.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="job sub">
+    <div class="when">May — Aug 2023<br>Remote</div>
+    <div>
+      <h3>No Country</h3>
+      <div class="role">Frontend Developer · job simulations (2 cohorts)</div>
+      <ul class="points"><li>Angular apps in cross-functional Scrum teams: a tutor marketplace with MercadoPago payments and a coworking booking app (Supabase, Stripe).</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Selected projects</h2>
+  <div class="cards">
+    <a class="card" href="https://github.com/DanielMino19/retail-pos">
+      <h3>retail-pos</h3>
+      <p>Mini retail platform: catalog, orders and ESC/POS receipts as Go microservices, with a transactional outbox, idempotent APIs and a React POS.</p>
+      <div class="chips"><span class="chip">Go</span><span class="chip">gRPC</span><span class="chip">PostgreSQL</span><span class="chip">React</span><span class="chip">Kubernetes</span></div>
+    </a>
+    <a class="card" href="https://github.com/DanielMino19/notifyhub">
+      <h3>notifyhub</h3>
+      <p>Multi-tenant notification API for email, SMS and WhatsApp, with encrypted credentials, delivery tracking, retries and idempotency.</p>
+      <div class="chips"><span class="chip">Go</span><span class="chip">Fiber</span><span class="chip">PostgreSQL</span><span class="chip">AES-GCM</span></div>
+    </a>
+    <a class="card" href="https://github.com/DanielMino19/tv-limpia">
+      <h3>tv-limpia</h3>
+      <p>Android TV app that safely disables ads, tracking and bloatware from the TV itself. Reversible, offline, no root.</p>
+      <div class="chips"><span class="chip">Kotlin</span><span class="chip">Android TV</span><span class="chip">ADB</span></div>
+    </a>
+    <a class="card" href="https://github.com/DanielMino19/nopasaran">
+      <h3>nopasaran</h3>
+      <p>Plug-and-play network ad blocker for cheap hardware, with its own control panel, per-device pause and auto-updates.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Pi-hole</span><span class="chip">Docker</span><span class="chip">systemd</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd class="chips"><span class="chip">Go</span><span class="chip">TypeScript</span><span class="chip">Python</span><span class="chip">Kotlin</span><span class="chip">SQL</span></dd>
+    <dt>Backend</dt><dd class="chips"><span class="chip">REST</span><span class="chip">gRPC</span><span class="chip">NestJS</span><span class="chip">Echo / Fiber</span><span class="chip">Microservices</span><span class="chip">Outbox</span><span class="chip">Idempotency</span></dd>
+    <dt>Data &amp; queues</dt><dd class="chips"><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis / Asynq</span><span class="chip">RabbitMQ</span><span class="chip">Elasticsearch</span></dd>
+    <dt>Frontend</dt><dd class="chips"><span class="chip">Angular</span><span class="chip">React</span><span class="chip">PrimeNG</span><span class="chip">Tailwind</span><span class="chip">Playwright</span></dd>
+    <dt>Infra</dt><dd class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">GitHub Actions</span><span class="chip">nginx</span><span class="chip">Prometheus / Grafana</span></dd>
+    <dt>Identity</dt><dd class="chips"><span class="chip">Keycloak</span><span class="chip">OAuth2 / OIDC</span></dd>
+    <dt>Integrations</dt><dd class="chips"><span class="chip">ERPNext</span><span class="chip">ARCA e-invoicing</span><span class="chip">Mercado Pago Point</span><span class="chip">Twilio</span></dd>
+    <dt>AI tooling</dt><dd class="chips"><span class="chip">LLM agents</span><span class="chip">MCP servers</span><span class="chip">RAG</span></dd>
+  </dl>
+</section>
+
+<section id="education">
+  <h2>Education &amp; certifications</h2>
+  <ul class="points edu">
+    <li>Full Stack Java Developer certificate (Spring Boot + Angular) · Argentina Programa, 2023</li>
+    <li>EF SET English Certificate · B2, 2023</li>
+    <li>Software Development Technician program · Universidad Gastón Dachary (coursework)</li>
+    <li>Self-directed: OSSU Computer Science curriculum (in progress)</li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p class="lead">Open to backend and full stack roles, remote from Argentina. The fastest way to reach me is <a href="mailto:danielmino926@gmail.com">danielmino926@gmail.com</a> or <a href="https://www.linkedin.com/in/daniel-mi%C3%B1o/">LinkedIn</a>.</p>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Daniel Miño</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement, key="theme";
+  try{var saved=localStorage.getItem(key); if(saved) root.setAttribute("data-theme",saved);}catch(e){}
+  document.getElementById("theme").addEventListener("click",function(){
+    var dark = root.getAttribute("data-theme")==="dark" || (!root.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem(key,next);}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
