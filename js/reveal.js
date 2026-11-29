@@ -31,7 +31,7 @@ export function initReveal(wrap, { reduced = false, coarse = false } = {}) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     if (r < 0.5) return;
-    const inner = r * 0.6, ring = r * 0.5, g = Math.max(7, Math.min(11, W / 70));
+    const inner = r * 0.5, ring = r * 0.6, g = Math.max(6, Math.min(9, W / 80));
     const time = (now - t0) / 1000;
     ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = '#000';
@@ -66,7 +66,7 @@ export function initReveal(wrap, { reduced = false, coarse = false } = {}) {
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
   const local = (e) => { const b = wrap.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top, b]; };
-  const radius = () => Math.min(W, H) * (coarse ? 0.36 : 0.42);
+  const radius = () => Math.min(W, H) * (coarse ? 0.24 : 0.26);
   const inside = (x, y, b) => x > -20 && y > -20 && x < b.width + 20 && y < b.height + 20;
 
   const hero = wrap.closest('.hero') || wrap.parentElement;
