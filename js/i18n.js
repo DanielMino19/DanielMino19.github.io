@@ -142,6 +142,7 @@
  "footSub": "Software Engineer &amp; Tech Lead ✦ Retail tech y sistemas transaccionales",
  "footBuilt": "Hecho con <a class=\"u\" href=\"design-system.html\">Blueprint, mi sistema de diseño</a>",
  "footTop": "Volver arriba ↑",
+ "cvHref": "Daniel-Mino-CV-ES.pdf",
  "_menu": "Menú",
  "_close": "Cerrar",
  "_langLabel": "Idioma",
